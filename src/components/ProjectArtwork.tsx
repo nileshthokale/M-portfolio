@@ -579,6 +579,84 @@ const GoKaliFreeUtilitiesWidget: React.FC = () => {
   );
 };
 
+
+// ==========================================
+// PMS — PHARMACY MANAGEMENT SYSTEM SCENES (Project 02)
+// ==========================================
+const PMSArtworkWidget: React.FC<{ visual: ProjectPreviewVisual }> = ({ visual }) => {
+  const headerCls =
+    'text-[10px] sm:text-[11px] font-mono-num uppercase tracking-widest text-[#ff9a3c]';
+  const rowCls =
+    'flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2';
+  const nameCls = 'text-xs sm:text-sm text-white truncate';
+  const footCls = 'text-[11px] text-[#eef0f5]/60 mt-1';
+
+  if (visual.id === 'pms-2') {
+    const rows = [
+      { name: 'Paracetamol 650 · Batch B-2417', meta: 'EXP 08/2026', warn: false },
+      { name: 'Azithromycin 250 · Batch B-1180', meta: 'EXP 01/2026 · LOW', warn: true },
+      { name: 'Cetirizine 10 · Batch B-0932', meta: 'EXP 11/2027', warn: false },
+      { name: 'ORS Powder · Batch B-2210', meta: 'EXP 05/2026', warn: false },
+    ];
+    return (
+      <div className="w-full h-full flex flex-col p-4 sm:p-5 gap-2 bg-[#04060e]">
+        <p className={headerCls}>PMS · Batch &amp; Expiry Watch</p>
+        {rows.map((r) => (
+          <div key={r.name} className={rowCls}>
+            <span className={nameCls}>{r.name}</span>
+            <span
+              className={`text-[10px] font-mono-num shrink-0 ${r.warn ? 'text-[#ff4fa3]' : 'text-emerald-400'}`}
+            >
+              {r.meta}
+            </span>
+          </div>
+        ))}
+        <p className={footCls}>Expiry alerts fire before stock turns into loss.</p>
+      </div>
+    );
+  }
+
+  if (visual.id === 'pms-3') {
+    const rows = [
+      { name: 'Sales Day Book', meta: 'DR · POSTED' },
+      { name: 'Purchase Ledger', meta: 'CR · POSTED' },
+      { name: 'GST Summary', meta: 'RETURN-READY' },
+      { name: 'Super Admin Panel', meta: 'FASTAPI · VERCEL' },
+    ];
+    return (
+      <div className="w-full h-full flex flex-col p-4 sm:p-5 gap-2 bg-[#04060e]">
+        <p className={headerCls}>PMS · Accounts &amp; Admin</p>
+        {rows.map((r) => (
+          <div key={r.name} className={rowCls}>
+            <span className={nameCls}>{r.name}</span>
+            <span className="text-[10px] font-mono-num shrink-0 text-emerald-400">{r.meta}</span>
+          </div>
+        ))}
+        <p className={footCls}>Double-entry books stay balanced on every bill.</p>
+      </div>
+    );
+  }
+
+  const billRows = [
+    { name: 'Paracetamol 650 × 2', meta: 'BILL #A6-1042' },
+    { name: 'Azithromycin 250 × 1', meta: 'SCH H1 LOGGED' },
+    { name: 'Cetirizine 10 × 1', meta: 'GST INCL.' },
+    { name: 'Bill Status', meta: 'PRINTED · A6' },
+  ];
+  return (
+    <div className="w-full h-full flex flex-col p-4 sm:p-5 gap-2 bg-[#04060e]">
+      <p className={headerCls}>PMS · Counter Billing</p>
+      {billRows.map((r) => (
+        <div key={r.name} className={rowCls}>
+          <span className={nameCls}>{r.name}</span>
+          <span className="text-[10px] font-mono-num shrink-0 text-[#ff9a3c]">{r.meta}</span>
+        </div>
+      ))}
+      <p className={footCls}>In daily use at a local pharmacy — first customer is happy.</p>
+    </div>
+  );
+};
+
 // ==========================================
 // MAIN EXPORTED COMPONENT
 // ==========================================
@@ -622,6 +700,8 @@ export const ProjectArtwork: React.FC<ProjectArtworkProps> = ({
         return <GoKaliFreeToolsHub />;
       case 'gokalifree-sandbox':
         return <GoKaliFreeTerminalSimulator />;
+      case 'pms-erp':
+        return <PMSArtworkWidget visual={visual} />;
       case 'gokalifree-articles':
       default:
         return <GoKaliFreeUtilitiesWidget />;
