@@ -6,6 +6,7 @@ export interface ProjectPreviewVisual {
     | 'gokalifree-tools'
     | 'gokalifree-sandbox'
     | 'gokalifree-articles'
+    | 'pms-erp'
     | 'empty-slot';
   metricBadge: string;
 }
@@ -151,30 +152,30 @@ export const PORTFOLIO_DATA = {
       name: 'GOKALIFREE',
       category: 'Cybersecurity Learning Platform (gokalifree.in)',
       tagline:
-        'Free cybersecurity learning platform featuring 119+ security tools, 164 Linux commands, 300+ indexed pages, and an interactive browser terminal sandbox.',
+        'Free cybersecurity learning platform featuring 124+ security tools, 164 Linux commands, 470+ indexed pages, and an interactive browser terminal sandbox.',
       liveUrl: 'https://gokalifree.in',
       repoUrl: 'https://github.com/nileshthokale',
       role: 'Solo Creator & Full-Stack Developer',
       timeline: '2026 — Present',
       summary:
-        'Developed and currently maintain GoKaliFree (gokalifree.in), a client-side React.js & TypeScript platform deployed on Vercel covering 119+ security tools, 164 Linux commands, and 300+ indexed pages for beginners and professionals learning ethical hacking.',
+        'Developed and currently maintain GoKaliFree (gokalifree.in), a client-side React.js & TypeScript platform deployed on Vercel covering 124+ security tools, 164 Linux commands, and 470+ indexed pages for beginners and professionals learning ethical hacking.',
       challenge:
         'Built interactive, browser-based security utilities and a terminal sandbox to let users practice tools and commands directly in the browser without local setup.',
       architecture:
         'React.js, TypeScript, Vite, Node.js, Express.js, HTML5, CSS3, Tailwind CSS, Git, and Vercel with end-to-end SEO strategy (sitemap structure, keyword clustering, and internal linking).',
       results: [
-        '119+ Kali Linux & ethical hacking security tools documented with practical examples',
-        '164 Linux commands and 300+ pages published with full SEO clustering',
+        '124+ Kali Linux & ethical hacking security tools documented with practical examples',
+        '164 Linux commands and 470+ pages published with full SEO clustering',
         'Interactive browser-based security utilities and zero-setup terminal sandbox',
       ],
       techStack: ['React.js', 'TypeScript', 'Vite', 'Node.js', 'Express.js', 'Tailwind CSS', 'Vercel'],
       previews: [
         {
           id: 'gkf-1',
-          title: '119+ Kali Linux Tools & Live Command Atlas',
+          title: '124+ Kali Linux Tools & Live Command Atlas',
           caption: 'Interactive tool filter, syntax guide, and command copy on gokalifree.in',
           theme: 'gokalifree-tools',
-          metricBadge: 'gokalifree.in · 119+ Tools',
+          metricBadge: 'gokalifree.in · 124+ Tools',
         },
         {
           id: 'gkf-2',
@@ -194,41 +195,49 @@ export const PORTFOLIO_DATA = {
     },
     {
       number: '02',
-      slug: 'project-slot-02',
-      isEmptyTemplate: true,
-      name: 'PROJECT SLOT 02',
-      category: 'Empty Project Template — Ready to Fill',
-      tagline: 'Empty project card template 02.',
-      liveUrl: '#projects',
-      repoUrl: 'https://github.com/nileshthokale',
-      role: 'Add Role',
-      timeline: '2026',
-      summary: 'Empty project template 02. Edit in src/data/portfolio.ts.',
-      challenge: 'Add challenge details in src/data/portfolio.ts.',
-      architecture: 'Add stack details in src/data/portfolio.ts.',
-      results: ['Add result 01', 'Add result 02'],
-      techStack: ['Empty Slot 02'],
+      slug: 'pms-pharmacy-management-system',
+      isEmptyTemplate: false,
+      name: 'PHARMACY MANAGEMENT SYSTEM',
+      category: 'Desktop ERP for Pharmacies — PMS (Windows)',
+      tagline:
+        'Complete Windows desktop ERP for retail pharmacies — billing, inventory, accounting and GST compliance in one system, now in daily use at a real pharmacy.',
+      liveUrl: 'https://github.com/nileshthokale/pms',
+      repoUrl: 'https://github.com/nileshthokale/pms',
+      role: 'Solo Developer — Design, Build & Deployment',
+      timeline: '2026 — Present',
+      summary:
+        'Designed and built PMS, a complete pharmacy management ERP for Windows that replaces separate billing, stock and accounting software with one system — counter billing, batch & expiry inventory, purchases, double-entry accounting and India GST compliance, with a cloud admin panel for licensing.',
+      challenge:
+        'Local pharmacies juggle separate tools for billing, stock and accounts, and still lose money on expired stock and GST filing errors. PMS brings the whole store into one fast, offline-first desktop app that keeps working without internet.',
+      architecture:
+        'Python with PySide6 (Qt6) desktop UI, SQLite (WAL mode) local database, double-entry accounting engine, GST + Schedule H1/NRX compliance registers, A6 bill printing, hardware-bound Ed25519 licensing with DPAPI protection and 48-hour offline grace, plus a FastAPI + Neon PostgreSQL Super Admin panel deployed on Vercel.',
+      results: [
+        'In daily use at a local pharmacy — the first customer is happy with the system',
+        'Billing, batch/expiry inventory, purchases and double-entry accounting in one app',
+        'GST-ready with Schedule H1/NRX registers and A6 invoice printing',
+      ],
+      techStack: ['Python', 'PySide6 (Qt6)', 'SQLite', 'FastAPI', 'PostgreSQL', 'Vercel'],
       previews: [
         {
-          id: 'empty-2-1',
-          title: 'Empty Project 02 — Main Preview',
-          caption: 'Add your project screenshot or preview in src/data/portfolio.ts',
-          theme: 'empty-slot',
-          metricBadge: 'TEMPLATE 02',
+          id: 'pms-1',
+          title: 'Counter Billing & GST Invoicing',
+          caption: 'Fast A6 bill printing with GST and Schedule H1/NRX registers',
+          theme: 'pms-erp',
+          metricBadge: 'PMS · In Daily Use',
         },
         {
-          id: 'empty-2-2',
-          title: 'Empty Preview Slot 02',
-          caption: 'Secondary preview placeholder',
-          theme: 'empty-slot',
-          metricBadge: 'SLOT 02',
+          id: 'pms-2',
+          title: 'Batch & Expiry Inventory Control',
+          caption: 'Batch-wise stock with expiry alerts that cut medicine losses',
+          theme: 'pms-erp',
+          metricBadge: 'Inventory · Batch + Expiry',
         },
         {
-          id: 'empty-2-3',
-          title: 'Empty Preview Slot 03',
-          caption: 'Third preview placeholder',
-          theme: 'empty-slot',
-          metricBadge: 'SLOT 03',
+          id: 'pms-3',
+          title: 'Accounts & Cloud Admin Panel',
+          caption: 'Double-entry accounting with a FastAPI Super Admin on Vercel',
+          theme: 'pms-erp',
+          metricBadge: 'Accounts · Double-Entry',
         },
       ],
     },
