@@ -212,65 +212,64 @@ export const HeroSection: React.FC = () => {
       <HeroStudioCanvas pointerNdcRef={pointerNdcRef} />
 
       {/* 4. Main Studio Editorial Content Layer (pointer-events-none wrapper lets canvas drag freely) */}
-      <div className="pointer-events-none relative z-20 w-full max-w-[1380px] mx-auto flex-1 flex flex-col justify-between px-4 sm:px-8 lg:px-12 pt-12 sm:pt-16 lg:pt-20 pb-6">
-        <div className="my-auto max-w-2xl">
-          {/* Headline: HI, I'M in #71717A | NILESH in #FAFAFA */}
-          <div ref={titleWrapRef} className="will-change-transform">
-            <h1
-              id="hero-heading"
-              aria-label="HI, I'M NILESH"
-              className="pointer-events-auto inline-block font-studio-sans font-extrabold uppercase text-[clamp(2.85rem,7.2vw,6.2rem)] tracking-[-0.04em] leading-[0.94] select-none"
-            >
-              <span className="hero-word-mask studio-clip-reveal" aria-hidden="true">
-                <span
-                  className="hero-word-inner agent-word text-[#71717A]"
-                  data-word-idx="0"
-                >
-                  <span className="agent-char">H</span>
-                  <span className="agent-char">I</span>
-                  <span className="agent-char">,</span>
-                </span>
-              </span>{' '}
-              <span
-                className="hero-word-mask studio-clip-reveal"
-                style={{ animationDelay: '60ms' }}
-                aria-hidden="true"
-              >
-                <span
-                  className="hero-word-inner agent-word text-[#71717A]"
-                  data-word-idx="1"
-                >
-                  <span className="agent-char">I</span>
-                  <span className="agent-char">&apos;</span>
-                  <span className="agent-char">M</span>
-                </span>
-              </span>
-              <br />
-              <span
-                className="hero-word-mask studio-clip-reveal"
-                style={{ animationDelay: '130ms' }}
-                aria-hidden="true"
-              >
-                <span
-                  className="hero-word-inner agent-word text-[#FAFAFA]"
-                  data-word-idx="2"
-                >
-                  <span className="agent-char">N</span>
-                  <span className="agent-char">I</span>
-                  <span className="agent-char">L</span>
-                  <span className="agent-char">E</span>
-                  <span className="agent-char">S</span>
-                  <span className="agent-char">H</span>
-                </span>
-              </span>
-            </h1>
-          </div>
-
-          {/* Bio + Metadata + Primary CTA */}
-          <div
-            ref={bottomRowRef}
-            className="mt-7 sm:mt-8 space-y-6 will-change-transform"
+      <div className="pointer-events-none relative z-20 w-full max-w-[1380px] mx-auto flex-1 flex flex-col justify-between px-4 sm:px-8 lg:px-12 pt-12 sm:pt-16 lg:pt-24 pb-6">
+        {/* Top Row (Desktop: Full-Width Centered Single-Line Banner; Mobile: Left-Aligned 2-Line Stack) */}
+        <div ref={titleWrapRef} className="w-full text-left md:text-center will-change-transform">
+          <h1
+            id="hero-heading"
+            aria-label="HI, I'M NILESH"
+            className="pointer-events-auto inline-block w-full font-studio-sans font-extrabold uppercase text-[clamp(2.85rem,13.5vw,4.5rem)] md:text-[clamp(3.5rem,8vw,7.4rem)] tracking-[-0.03em] leading-[0.94] md:whitespace-nowrap select-none"
           >
+            <span className="hero-word-mask studio-clip-reveal mr-3 md:mr-6" aria-hidden="true">
+              <span
+                className="hero-word-inner agent-word text-[#71717A]"
+                data-word-idx="0"
+              >
+                <span className="agent-char">H</span>
+                <span className="agent-char">I</span>
+                <span className="agent-char">,</span>
+              </span>
+            </span>{' '}
+            <span
+              className="hero-word-mask studio-clip-reveal md:mr-7"
+              style={{ animationDelay: '60ms' }}
+              aria-hidden="true"
+            >
+              <span
+                className="hero-word-inner agent-word text-[#71717A]"
+                data-word-idx="1"
+              >
+                <span className="agent-char">I</span>
+                <span className="agent-char">&apos;</span>
+                <span className="agent-char">M</span>
+              </span>
+            </span>
+            <br className="block md:hidden" />{' '}
+            <span
+              className="hero-word-mask studio-clip-reveal"
+              style={{ animationDelay: '130ms' }}
+              aria-hidden="true"
+            >
+              <span
+                className="hero-word-inner agent-word text-[#FAFAFA]"
+                data-word-idx="2"
+              >
+                <span className="agent-char">N</span>
+                <span className="agent-char">I</span>
+                <span className="agent-char">L</span>
+                <span className="agent-char">E</span>
+                <span className="agent-char">S</span>
+                <span className="agent-char">H</span>
+              </span>
+            </span>
+          </h1>
+        </div>
+
+        {/* Center / Lower Editorial Block: Bio + Metadata + Primary CTA */}
+        <div
+          ref={bottomRowRef}
+          className="my-auto pt-8 sm:pt-10 pb-4 max-w-xl space-y-6 will-change-transform"
+        >
             {/* Sentence-Case Inter Bio */}
             <p
               data-swarm-target="hero-subtitle"
@@ -299,22 +298,21 @@ export const HeroSection: React.FC = () => {
               {renderCharSpans(METADATA_TEXT)}
             </p>
 
-            {/* Primary CTA: Solid #FAFAFA with #09090B text + Magnetic Pull + Sheen */}
-            <div className="pt-1">
-              <div
-                data-swarm-target="hero-button"
-                className="pointer-events-auto inline-block"
+          {/* Primary CTA: Solid #FAFAFA with #09090B text + Magnetic Pull + Sheen */}
+          <div className="pt-1">
+            <div
+              data-swarm-target="hero-button"
+              className="pointer-events-auto inline-block"
+            >
+              <a
+                ref={ctaRef}
+                href="#contact"
+                onMouseMove={handleCtaMove}
+                onMouseLeave={handleCtaLeave}
+                className="hero-studio-cta inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-full font-['JetBrains_Mono',monospace] text-xs font-semibold uppercase tracking-[0.16em] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FAFAFA] touch-manipulation cursor-pointer"
               >
-                <a
-                  ref={ctaRef}
-                  href="#contact"
-                  onMouseMove={handleCtaMove}
-                  onMouseLeave={handleCtaLeave}
-                  className="hero-studio-cta inline-flex items-center justify-center min-h-[48px] px-7 py-3 rounded-full font-['JetBrains_Mono',monospace] text-xs font-semibold uppercase tracking-[0.16em] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FAFAFA] touch-manipulation cursor-pointer"
-                >
-                  CONTACT ME
-                </a>
-              </div>
+                CONTACT ME
+              </a>
             </div>
           </div>
         </div>
