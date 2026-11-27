@@ -92,13 +92,21 @@
   transform: scaleX(1);
 }
 
-/* 2.6 Horizontal Scroll Snap Gallery & Skill Chips (BUG 3 FIX) */
-.mobile-snap-container {
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
+/* 2.6 Horizontal Scroll Snap Gallery & Skill Chips (Mobile-only < 640px so sm:grid wins on tablet/desktop) */
+@media (max-width: 639px) {
+  .mobile-snap-container {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .mobile-snap-card {
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    flex-shrink: 0;
+  }
 }
 
 .mobile-snap-container::-webkit-scrollbar,
@@ -109,12 +117,6 @@
 .scrollbar-none {
   scrollbar-width: none;
   -ms-overflow-style: none;
-}
-
-.mobile-snap-card {
-  scroll-snap-align: center;
-  scroll-snap-stop: always;
-  flex-shrink: 0;
 }
 
 /* 2.8 Contact Form Underline Drawing & Floating Label */

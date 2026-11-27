@@ -115,6 +115,9 @@ export const EducationSkillsSection: React.FC = () => {
       rafId = requestAnimationFrame(updateScrollAnimation);
     };
 
+    cardRefs.current.length = filteredCategories.length;
+    barRefs.current.length = filteredCategories.length;
+
     updateScrollAnimation();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
@@ -124,7 +127,7 @@ export const EducationSkillsSection: React.FC = () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, [filteredCategories.length]);
+  }, [selectedCategory, filteredCategories.length]);
 
   return (
     <section
@@ -208,7 +211,7 @@ export const EducationSkillsSection: React.FC = () => {
 
       {/* Interactive Category Filter Bar with 44px+ Touch Targets */}
       <div
-        className="relative z-20 mt-10 flex flex-wrap items-center justify-center gap-2 p-2 bg-[#0b0d14]/90 border border-white/15 rounded-[28px] sm:rounded-full max-w-fit mx-auto backdrop-blur-md"
+        className="relative z-20 mt-10 flex flex-wrap items-center justify-center gap-2 p-2 bg-[#0b0d14]/90 border border-white/15 rounded-[28px] lg:rounded-full w-fit max-w-full mx-auto backdrop-blur-md"
         role="group"
         aria-label="Filter Education and Technical Skills by Category"
       >
@@ -240,7 +243,7 @@ export const EducationSkillsSection: React.FC = () => {
       </div>
 
       {/* 2x3 Rounded Outlined Card Grid (with horizontal scroll-snap momentum on mobile) */}
-      <div className="relative z-20 mt-12 flex overflow-x-auto pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 mobile-snap-container">
+      <div className="relative z-20 mt-12 flex overflow-x-auto pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 mobile-snap-container">
         {filteredCategories.map((group, idx) => {
           const isEducation = group.id.startsWith('education-');
           const numberLabel = String(idx + 1).padStart(2, '0');
