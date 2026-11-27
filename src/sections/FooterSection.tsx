@@ -77,14 +77,7 @@ export const FooterSection: React.FC = () => {
             className="mt-4 text-xs sm:text-sm text-[#eef0f5]/65 max-w-md leading-relaxed"
           >
             {PORTFOLIO_DATA.profile.role} at {PORTFOLIO_DATA.profile.university} · Creator of{' '}
-            <a
-              href="https://gokalifree.in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center min-h-[36px] px-1.5 py-1 -mx-1 rounded-md text-[#ff9a3c] hover:underline active:bg-white/10 active:scale-95 transition-all font-semibold touch-manipulation"
-            >
-              GoKaliFree (gokalifree.in)
-            </a>
+           
           </p>
         </div>
 
@@ -138,17 +131,7 @@ export const FooterSection: React.FC = () => {
                 <span className="font-mono text-xs sm:text-sm">{PORTFOLIO_DATA.profile.socials.linkedinDisplay}</span>
               </a>
             </li>
-            <li>
-              <a
-                href={PORTFOLIO_DATA.profile.socials.gokalifree}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2.5 min-h-[40px] px-2 -ml-2 rounded-lg hover:text-[#ff9a3c] active:text-[#ff9a3c] active:bg-white/10 active:scale-[0.98] transition-all touch-manipulation"
-              >
-                <ExternalLink className="w-4 h-4 text-[#ff9a3c] shrink-0 transition-colors" />
-                <span>GoKaliFree (gokalifree.in)</span>
-              </a>
-            </li>
+            
             <li className="pt-1">
               <a
                 href={PORTFOLIO_DATA.profile.resumePdfUrl}

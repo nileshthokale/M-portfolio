@@ -224,7 +224,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenProject 
       id="projects"
       ref={sectionRef}
       aria-labelledby="projects-heading"
-      className="scroll-mt-20 bg-[#000000] text-[#eef0f5] rounded-t-[40px] sm:rounded-t-[64px] -mt-8 pt-20 sm:pt-24 pb-24 sm:pb-28 px-4 sm:px-6 lg:px-8 xl:px-10 relative z-20 shadow-[0_-24px_60px_rgba(0,0,0,0.45)]"
+      className="scroll-mt-20 bg-[#000000] text-[#eef0f5] rounded-t-[40px] sm:rounded-t-[64px] -mt-8 pt-20 sm:pt-24 pb-6 sm:pb-8 px-4 sm:px-6 lg:px-8 xl:px-10 relative z-20 shadow-[0_-24px_60px_rgba(0,0,0,0.45)]"
     >
       {/* Full-Width Portfolio Showcase Container (90–95% Desktop Viewport Width, matching Screenshot 2) */}
       <div className="w-full max-w-[92vw] 2xl:max-w-[1680px] mx-auto">
@@ -243,7 +243,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenProject 
         </div>
 
         {/* Video-Matched Sticky Stacking Project Cards (00:11 -> 00:12 -> 00:13 -> 00:14) */}
-        <div className="relative flex flex-col gap-8 sm:gap-10 lg:gap-16 pb-12 lg:pb-36">
+        <div className="relative flex flex-col gap-8 sm:gap-10 lg:gap-16 pb-0 lg:pb-2">
           {PORTFOLIO_DATA.projects.map((project: ProjectItem, index: number) => {
             const isEmpty = Boolean(project.isEmptyTemplate);
             const isFlagship = index === 0;
