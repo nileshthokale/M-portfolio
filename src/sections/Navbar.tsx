@@ -200,25 +200,25 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateHome }) => {
     <header
       id="navbar-header"
       data-swarm-target="nav-header"
-      className="sticky top-0 z-40 w-full bg-[#000000]/90 backdrop-blur-md border-b border-white/5 transition-opacity duration-300"
+      className="sticky top-0 z-40 w-full bg-[#09090B]/85 backdrop-blur-md border-b border-[#27272A] transition-opacity duration-300"
     >
-      <div className="max-w-[1380px] mx-auto flex items-center justify-between gap-6 px-4 sm:px-12 py-3.5 sm:py-4">
-        {/* Zone 1: Brand Wordmark with 44px+ touch target */}
+      <div className="max-w-[1380px] mx-auto flex items-center justify-between gap-6 px-4 sm:px-8 lg:px-12 py-3.5 sm:py-4">
+        {/* Zone 1: Brand Wordmark */}
         <a
           href="#top"
           onClick={() => handleHeaderLinkClick('#top')}
           data-swarm-target="nav-logo"
-          className="inline-flex items-center min-h-[44px] px-2 -ml-2 rounded-lg font-display text-sm sm:text-base tracking-wider text-[#eef0f5] active:scale-95 active:text-[#ff4fa3] transition-all whitespace-nowrap shrink-0 touch-manipulation"
+          className="inline-flex items-center min-h-[44px] px-2 -ml-2 rounded-lg font-studio-sans font-extrabold text-sm sm:text-base tracking-[-0.03em] text-[#FAFAFA] hover:text-white active:scale-95 transition-all whitespace-nowrap shrink-0 touch-manipulation"
         >
           <span className="agent-word" data-word-idx="0">
             {renderCharSpans('NILESH')}
           </span>
         </a>
 
-        {/* Zone 2: 4 Uppercase Letter-Spaced Links matching 00:00 of reference video */}
+        {/* Zone 2: Center Navigation Links (JetBrains Mono Uppercase) */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center justify-between gap-12 lg:gap-24 text-xs font-bold uppercase tracking-[0.22em] text-[#eef0f5]/90"
+          className="hidden md:flex items-center justify-center gap-8 lg:gap-14 font-['JetBrains_Mono',monospace] text-xs font-medium uppercase tracking-[0.16em] text-[#A1A1AA]"
         >
           {PORTFOLIO_DATA.navLinks.map((link, idx) => (
             <a
@@ -226,7 +226,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateHome }) => {
               href={link.href}
               onClick={() => handleHeaderLinkClick(link.href)}
               data-swarm-target={`nav-link-${idx}`}
-              className="relative inline-flex items-center min-h-[44px] px-3 rounded-lg hover:text-[#ff4fa3] active:text-[#ff4fa3] active:scale-95 transition-all whitespace-nowrap shrink-0 touch-manipulation"
+              className="relative inline-flex items-center min-h-[44px] px-2.5 rounded-lg hover:text-[#FAFAFA] active:text-[#FAFAFA] active:scale-95 transition-colors whitespace-nowrap shrink-0 touch-manipulation"
             >
               <span className="agent-word" data-word-idx={idx}>
                 {renderCharSpans(link.label)}
@@ -235,14 +235,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateHome }) => {
           ))}
         </nav>
 
-        {/* Zone 3: Resume PDF Link + 48x48px Mobile Menu Button */}
+        {/* Zone 3: Bordered Studio Pill Resume PDF + Mobile Menu Trigger */}
         <div className="flex items-center gap-3 shrink-0">
           <a
             href={PORTFOLIO_DATA.profile.resumePdfUrl}
             target="_blank"
             rel="noopener noreferrer"
             data-swarm-target="nav-resume"
-            className="hidden sm:inline-flex items-center justify-center min-h-[44px] px-5 py-2 text-[11px] font-bold uppercase tracking-widest text-[#eef0f5]/85 rounded-full border border-white/20 hover:border-[#ff4fa3] hover:text-white active:scale-95 active:border-[#ff4fa3] active:bg-white/10 transition-all whitespace-nowrap shrink-0 touch-manipulation"
+            className="hidden sm:inline-flex items-center justify-center min-h-[40px] px-4 py-2 font-['JetBrains_Mono',monospace] text-[11px] font-medium uppercase tracking-[0.14em] text-[#FAFAFA] bg-[#18181B] rounded-full border border-[#27272A] hover:border-[#52525B] hover:bg-[#27272A]/60 active:scale-95 transition-all whitespace-nowrap shrink-0 touch-manipulation"
           >
             RESUME PDF
           </a>
@@ -251,7 +251,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateHome }) => {
             ref={menuTriggerRef}
             type="button"
             onClick={toggleMenu}
-            className="md:hidden inline-flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-full border border-white/25 text-[#eef0f5] active:scale-90 active:bg-white/15 active:border-[#ff4fa3] transition-all touch-manipulation cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-[#18181B] border border-[#27272A] text-[#FAFAFA] active:scale-90 active:bg-[#27272A] transition-all touch-manipulation cursor-pointer"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation-dialog"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -281,7 +281,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateHome }) => {
               width: '100%',
               height: '100dvh',
               minHeight: '-webkit-fill-available',
-              backgroundColor: '#000000',
+              backgroundColor: '#09090B',
               zIndex: 2147483640,
               paddingTop: 'calc(env(safe-area-inset-top, 0px) + 14px)',
               paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 24px)',
@@ -290,11 +290,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateHome }) => {
             }}
           >
             {/* Top Bar inside modal: Logo + Close Button */}
-            <div className="flex items-center justify-between gap-6 pb-4 border-b border-white/10 shrink-0">
+            <div className="flex items-center justify-between gap-6 pb-4 border-b border-[#27272A] shrink-0">
               <a
                 href="#top"
                 onClick={(e) => handleNavClick(e, '#top')}
-                className="inline-flex items-center min-h-[44px] px-2 -ml-2 rounded-lg font-display text-sm sm:text-base tracking-wider text-[#eef0f5] active:scale-95 active:text-[#ff4fa3] transition-all whitespace-nowrap touch-manipulation"
+                className="inline-flex items-center min-h-[44px] px-2 -ml-2 rounded-lg font-studio-sans font-extrabold text-sm sm:text-base tracking-[-0.03em] text-[#FAFAFA] active:scale-95 transition-all whitespace-nowrap touch-manipulation"
               >
                 NILESH
               </a>
@@ -306,14 +306,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateHome }) => {
                   closeMenu(true);
                   menuTriggerRef.current?.focus();
                 }}
-                className="inline-flex items-center justify-center w-12 h-12 min-w-[48px] min-h-[48px] rounded-full border border-white/25 text-[#eef0f5] active:scale-90 active:bg-white/15 active:border-[#ff4fa3] transition-all touch-manipulation cursor-pointer"
+                className="inline-flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-[#18181B] border border-[#27272A] text-[#FAFAFA] active:scale-90 active:bg-[#27272A] transition-all touch-manipulation cursor-pointer"
                 aria-label="Close navigation menu"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Navigation links with staggered CSS animation and plain CSS fallback */}
+            {/* Navigation links with staggered CSS animation */}
             <nav className="flex flex-col gap-3 my-auto py-6" aria-label="Mobile Primary Navigation">
               {PORTFOLIO_DATA.navLinks.map((link, i) => (
                 <a
@@ -321,23 +321,25 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateHome }) => {
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
                   style={{ animationDelay: `${i * 60 + 80}ms` }}
-                  className="mobile-menu-item min-h-[56px] px-4 py-3 rounded-2xl font-display text-2xl sm:text-3xl uppercase text-[#eef0f5] hover:text-[#ff4fa3] active:text-[#ff4fa3] active:bg-white/10 active:scale-[0.98] transition-all flex items-center gap-4 touch-manipulation"
+                  className="mobile-menu-item min-h-[56px] px-4 py-3 rounded-xl font-studio-sans font-bold text-2xl sm:text-3xl tracking-tight uppercase text-[#FAFAFA] hover:bg-[#18181B] active:bg-[#27272A] active:scale-[0.98] transition-all flex items-center gap-4 touch-manipulation"
                 >
-                  <span className="font-mono-num text-sm text-[#ff9a3c]">0{i + 1}</span>
+                  <span className="font-['JetBrains_Mono',monospace] text-sm text-[#A1A1AA]">
+                    0{i + 1}
+                  </span>
                   <span>{link.label}</span>
                 </a>
               ))}
             </nav>
 
             {/* Bottom action: Resume PDF button */}
-            <div className="pt-6 border-t border-white/10 shrink-0">
+            <div className="pt-6 border-t border-[#27272A] shrink-0">
               <a
                 href={PORTFOLIO_DATA.profile.resumePdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => closeMenu(true)}
                 style={{ animationDelay: `${PORTFOLIO_DATA.navLinks.length * 60 + 80}ms` }}
-                className="mobile-menu-item w-full min-h-[52px] inline-flex items-center justify-center rounded-full btn-gradient-pill text-white font-bold uppercase tracking-widest text-xs active:scale-[0.97] transition-all touch-manipulation"
+                className="mobile-menu-item w-full min-h-[52px] inline-flex items-center justify-center rounded-full bg-[#FAFAFA] text-[#09090B] font-['JetBrains_Mono',monospace] font-semibold uppercase tracking-[0.14em] text-xs active:scale-[0.97] transition-all touch-manipulation"
               >
                 DOWNLOAD RESUME (PDF)
               </a>

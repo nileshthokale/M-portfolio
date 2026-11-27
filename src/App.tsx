@@ -76,7 +76,7 @@ export default function App() {
   const deviceMode = useDeviceMode();
 
   return (
-    <div className="min-h-screen bg-black text-[#eef0f5] relative selection:bg-[#ff4fa3] selection:text-white">
+    <div className="min-h-screen bg-[#09090B] text-[#FAFAFA] relative selection:bg-[#FAFAFA] selection:text-[#09090B]">
       <Navbar onNavigateHome={activeProject ? handleBackHome : undefined} />
 
       <main id="main-content">

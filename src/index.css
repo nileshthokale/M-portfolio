@@ -15,13 +15,14 @@
   --card-radius: 28px;
   --font-display: 'Dela Gothic One', system-ui, -apple-system, sans-serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
 
 html {
   font-family: var(--font-sans);
-  background-color: var(--bg-dark);
-  color: var(--text-dark);
+  background-color: #09090B;
+  color: #FAFAFA;
   scroll-behavior: smooth;
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
@@ -29,8 +30,8 @@ html {
 }
 
 body {
-  background-color: #000000;
-  color: #eef0f5;
+  background-color: #09090B;
+  color: #FAFAFA;
   overflow-x: clip;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: auto;
@@ -54,6 +55,84 @@ textarea,
 .font-mono-num {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+}
+
+.font-studio-sans {
+  font-family: var(--font-sans);
+}
+
+.font-studio-body {
+  font-family: var(--font-inter);
+}
+
+/* Minimal Studio Dark Hero Dot Grid */
+.hero-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
+}
+
+/* Studio CTA Clean Sheen Sweep (Zero Outer Glow) */
+.hero-studio-cta {
+  position: relative;
+  overflow: hidden;
+  background-color: #FAFAFA;
+  color: #09090B;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease;
+}
+
+.hero-studio-cta::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -130%;
+  width: 65%;
+  height: 140%;
+  background: linear-gradient(110deg, transparent 15%, rgba(9, 9, 11, 0.14) 50%, transparent 85%);
+  transform: skewX(-18deg);
+  transition: left 550ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .hero-studio-cta:hover {
+    background-color: #FFFFFF;
+  }
+  .hero-studio-cta:hover::after {
+    left: 145%;
+  }
+}
+
+/* GPU-Accelerated Staggered Clip-Path Reveal */
+@keyframes studioClipReveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translate3d(0, 14px, 0);
+    opacity: 0.01;
+  }
+  to {
+    clip-path: inset(0 0 0% 0);
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.studio-clip-reveal {
+  animation: studioClipReveal 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity, clip-path;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-clip-reveal {
+    animation: none !important;
+    clip-path: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .hero-studio-cta::after {
+    display: none;
+  }
 }
 
 /* Video-matched hero metallic silver-white gradient text */
