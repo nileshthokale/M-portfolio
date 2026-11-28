@@ -19,7 +19,6 @@ const SCRAMBLE_GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789·/';
 
 export const HeroSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const spotlightRef = useRef<HTMLDivElement | null>(null);
   const titleWrapRef = useRef<HTMLDivElement | null>(null);
   const bottomRowRef = useRef<HTMLDivElement | null>(null);
   const ctaRef = useRef<HTMLAnchorElement | null>(null);
@@ -141,7 +140,7 @@ export const HeroSection: React.FC = () => {
     };
   }, []);
 
-  // Cursor spotlight & 3D parallax NDC update
+  // 3D parallax NDC update
   const handleHeroPointerMove = (e: React.PointerEvent<HTMLElement>) => {
     const sec = sectionRef.current;
     if (!sec) return;
@@ -153,18 +152,10 @@ export const HeroSection: React.FC = () => {
       x: (x / Math.max(1, rect.width)) * 2 - 1,
       y: -((y / Math.max(1, rect.height)) * 2 - 1),
     };
-
-    if (spotlightRef.current) {
-      spotlightRef.current.style.background = `radial-gradient(620px circle at ${x.toFixed(1)}px ${y.toFixed(1)}px, rgba(255, 255, 255, 0.04), transparent 72%)`;
-      spotlightRef.current.style.opacity = '1';
-    }
   };
 
   const handleHeroPointerLeave = () => {
     pointerNdcRef.current = { x: 0, y: 0 };
-    if (spotlightRef.current) {
-      spotlightRef.current.style.opacity = '0';
-    }
   };
 
   // Subtle magnetic pull on CONTACT ME button
@@ -192,23 +183,10 @@ export const HeroSection: React.FC = () => {
       ref={sectionRef}
       onPointerMove={handleHeroPointerMove}
       onPointerLeave={handleHeroPointerLeave}
-      className="relative min-h-[calc(100vh-72px)] w-full bg-[#09090B] text-[#FAFAFA] flex flex-col justify-between overflow-hidden"
+      className="relative min-h-[calc(100vh-72px)] w-full bg-[#000000] text-[#FAFAFA] flex flex-col justify-between overflow-hidden"
       aria-labelledby="hero-heading"
     >
-      {/* 1. Minimal Studio Subtle Radial Dot Grid */}
-      <div
-        className="pointer-events-none absolute inset-0 hero-dot-grid z-0"
-        aria-hidden="true"
-      />
-
-      {/* 2. Low-Opacity Studio Cursor Spotlight */}
-      <div
-        ref={spotlightRef}
-        className="pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-300"
-        aria-hidden="true"
-      />
-
-      {/* 3. Interactive Monochrome Three.js Data Wave Background */}
+      {/* Interactive Monochrome Three.js Data Wave Background */}
       <HeroStudioCanvas pointerNdcRef={pointerNdcRef} />
 
       {/* 4. Main Studio Editorial Content Layer (pointer-events-none wrapper lets canvas drag freely) */}

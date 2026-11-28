@@ -10,7 +10,7 @@ export const SkillsMarqueeSection: React.FC = () => {
   return (
     <section
       aria-label="Core Technical Skills Ticker"
-      className="w-full overflow-hidden border-y border-white/10 bg-black py-5"
+      className="w-full overflow-hidden border-y border-[#E4E4E7] bg-[#FAFAFA] py-5"
     >
       <div className="relative w-full overflow-hidden">
         <div className="animate-marquee-css gap-12 sm:gap-20 px-4">
@@ -19,16 +19,16 @@ export const SkillsMarqueeSection: React.FC = () => {
             return (
               <div
                 key={`${skill.name}-${idx}`}
-                className="flex items-center gap-3 text-[#eef0f5] shrink-0"
+                className="flex items-center gap-3 text-[#09090B] shrink-0"
               >
-                <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-white">
+                <div className="w-10 h-10 rounded-xl bg-[#F4F4F5] border border-[#E4E4E7] flex items-center justify-center text-[#09090B]">
                   <Icon className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="font-display text-sm sm:text-base tracking-wide uppercase whitespace-nowrap">
+                  <p className="font-display text-sm sm:text-base tracking-wide uppercase whitespace-nowrap text-[#09090B]">
                     {skill.name}
                   </p>
-                  <p className="text-[11px] text-[#eef0f5]/60 whitespace-nowrap">
+                  <p className="text-[11px] text-[#52525B] whitespace-nowrap">
                     {skill.detail}
                   </p>
                 </div>
