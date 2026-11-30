@@ -267,16 +267,16 @@ export const HeroSection: React.FC = () => {
     }
   };
 
-  const ghostBaseOpacity = isDesktopViewport
+  const portraitBaseOpacity = isDesktopViewport
     ? ghostFocused
-      ? 0.9
-      : 0.8
-    : 0.35;
+      ? 1
+      : 0.95
+    : 0.45;
 
-  const ghostFilter =
+  const portraitFilter =
     isDesktopViewport && ghostFocused && !reducedMotion
-      ? 'grayscale(70%) contrast(1.18) brightness(0.96)'
-      : 'grayscale(100%) contrast(1.12) brightness(0.92)';
+      ? 'contrast(1.08) brightness(1) saturate(1.15)'
+      : 'contrast(1.05) brightness(0.98) saturate(1.05)';
 
   return (
     <section
@@ -287,7 +287,36 @@ export const HeroSection: React.FC = () => {
       className="relative min-h-[calc(100vh-72px)] w-full bg-[#000000] text-[#FAFAFA] flex flex-col justify-between overflow-hidden"
       aria-labelledby="hero-heading"
     >
-      {/* 1. Ghost Blend Portrait Layer (top-right, full height, auto aspect width, below 3D Data Wave) */}
+      {/* 0. Full-Screen Colour Backdrop (Idea 4: the portrait, blurred and darkened, fills the whole hero) */}
+      <div
+        className="pointer-events-none absolute inset-0 z-[0] overflow-hidden"
+        aria-hidden="true"
+      >
+        <motion.div
+          initial={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
+          animate={preloaderDone ? { opacity: 1 } : { opacity: 0 }}
+          transition={{
+            duration: reducedMotion ? 0 : 1.6,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="h-full w-full"
+        >
+          <img
+            src={portraitWebp}
+            alt=""
+            width={576}
+            height={952}
+            decoding="async"
+            className="block h-full w-full object-cover object-right-top scale-[1.18] select-none"
+            style={{ filter: 'blur(26px) brightness(0.5) saturate(1.1)' }}
+          />
+        </motion.div>
+        {/* Dark gradients keep the left-side text perfectly readable over the photo */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30" />
+      </div>
+
+      {/* 1. Full-Screen Colour Portrait Layer (sharp, top-right, full height, below 3D Data Wave) */}
       <div
         ref={ghostParallaxRef}
         className="pointer-events-none absolute top-0 right-0 h-full w-auto z-[1] will-change-transform"
@@ -307,10 +336,10 @@ export const HeroSection: React.FC = () => {
           className="h-full w-auto will-change-transform"
         >
           <div
-            className="h-full w-auto hero-ghost-mask"
+            className="h-full w-auto hero-fullscreen-mask"
             style={{
-              opacity: ghostBaseOpacity,
-              filter: ghostFilter,
+              opacity: portraitBaseOpacity,
+              filter: portraitFilter,
               transition: reducedMotion
                 ? 'none'
                 : 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
