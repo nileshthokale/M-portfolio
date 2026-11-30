@@ -256,7 +256,7 @@ export const HeroStudioCanvas: React.FC<HeroStudioCanvasProps> = ({
   return (
     <div
       ref={mountRef}
-      className="absolute inset-0 z-0 opacity-55 lg:opacity-100 cursor-grab active:cursor-grabbing select-none"
+      className="absolute inset-0 z-[5] opacity-55 lg:opacity-100 cursor-grab active:cursor-grabbing select-none"
       aria-hidden="true"
     />
   );

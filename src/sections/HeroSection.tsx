@@ -1,7 +1,9 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion } from 'motion/react';
 import { ArrowDown } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolio';
 import { HeroStudioCanvas } from '../components/HeroStudioCanvas';
+import portraitWebp from '../assets/hero/portrait.webp';
 
 const renderCharSpans = (text: string, extraClass = '') => {
   return text.split('').map((char, index) => (
@@ -21,14 +23,88 @@ export const HeroSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
   const titleWrapRef = useRef<HTMLDivElement | null>(null);
   const bottomRowRef = useRef<HTMLDivElement | null>(null);
+  const ghostParallaxRef = useRef<HTMLDivElement | null>(null);
   const ctaRef = useRef<HTMLAnchorElement | null>(null);
   const metadataRef = useRef<HTMLParagraphElement | null>(null);
   const pointerNdcRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
 
-  // Subtle GPU-accelerated scroll parallax on hero text blocks
+  const [preloaderDone, setPreloaderDone] = useState(false);
+  const [ghostFocused, setGhostFocused] = useState(false);
+  const [isDesktopViewport, setIsDesktopViewport] = useState<boolean>(() =>
+    typeof window !== 'undefined' && window.matchMedia
+      ? window.matchMedia('(min-width: 768px)').matches
+      : false
+  );
+  const [reducedMotion, setReducedMotion] = useState<boolean>(() =>
+    typeof window !== 'undefined' && window.matchMedia
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false
+  );
+
+  // Track viewport width (desktop vs mobile opacity) & prefers-reduced-motion
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const widthMq = window.matchMedia('(min-width: 768px)');
+    const motionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const syncEnv = () => {
+      setIsDesktopViewport(widthMq.matches);
+      setReducedMotion(motionMq.matches);
+    };
+    syncEnv();
+
+    widthMq.addEventListener?.('change', syncEnv);
+    motionMq.addEventListener?.('change', syncEnv);
+    window.addEventListener('resize', syncEnv, { passive: true });
+    return () => {
+      widthMq.removeEventListener?.('change', syncEnv);
+      motionMq.removeEventListener?.('change', syncEnv);
+      window.removeEventListener('resize', syncEnv);
+    };
+  }, []);
+
+  // Wait for preloader completion before revealing the ghost portrait
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const motionMq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    if (motionMq?.matches) {
+      setPreloaderDone(true);
+      return;
+    }
+
+    const preloaderSelector = '[role="dialog"][aria-label="Loading portfolio"]';
+    if (!document.querySelector(preloaderSelector)) {
+      const raf = requestAnimationFrame(() => setPreloaderDone(true));
+      return () => cancelAnimationFrame(raf);
+    }
+
+    const markDone = () => setPreloaderDone(true);
+    window.addEventListener('portfolio-preloader-done', markDone, { once: true });
+
+    const observer = new MutationObserver(() => {
+      if (!document.querySelector(preloaderSelector)) {
+        observer.disconnect();
+        markDone();
+      }
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      window.removeEventListener('portfolio-preloader-done', markDone);
+      observer.disconnect();
+    };
+  }, []);
+
+  // Subtle GPU-accelerated scroll parallax on hero text blocks & ghost portrait (0.4x speed + fade out)
   useEffect(() => {
     const motionMq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-    if (motionMq?.matches) return;
+    if (motionMq?.matches) {
+      if (ghostParallaxRef.current) {
+        ghostParallaxRef.current.style.transform = '';
+        ghostParallaxRef.current.style.opacity = '';
+      }
+      return;
+    }
 
     let ticking = false;
     let rafId = 0;
@@ -37,12 +113,19 @@ export const HeroSection: React.FC = () => {
       const scrollY = window.scrollY || window.pageYOffset;
       const vh = window.innerHeight || 900;
 
-      if (scrollY <= vh * 1.2) {
+      if (scrollY <= vh * 1.4) {
         if (titleWrapRef.current) {
           titleWrapRef.current.style.transform = `translate3d(0, ${(scrollY * 0.12).toFixed(1)}px, 0)`;
         }
         if (bottomRowRef.current) {
           bottomRowRef.current.style.transform = `translate3d(0, ${(scrollY * 0.06).toFixed(1)}px, 0)`;
+        }
+        if (ghostParallaxRef.current) {
+          // Moves up at ~0.4x scroll speed (offsets downward by 0.55x scroll) and fades out gradually
+          const ghostY = scrollY * 0.55;
+          const ghostScrollOpacity = Math.max(0, 1 - scrollY / (vh * 0.85));
+          ghostParallaxRef.current.style.transform = `translate3d(0, ${ghostY.toFixed(1)}px, 0)`;
+          ghostParallaxRef.current.style.opacity = ghostScrollOpacity.toFixed(3);
         }
       }
       ticking = false;
@@ -140,22 +223,29 @@ export const HeroSection: React.FC = () => {
     };
   }, []);
 
-  // 3D parallax NDC update
+  // 3D parallax NDC update + desktop ghost mouse proximity
   const handleHeroPointerMove = (e: React.PointerEvent<HTMLElement>) => {
     const sec = sectionRef.current;
     if (!sec) return;
     const rect = sec.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
+    const ratioX = x / Math.max(1, rect.width);
 
     pointerNdcRef.current = {
-      x: (x / Math.max(1, rect.width)) * 2 - 1,
+      x: ratioX * 2 - 1,
       y: -((y / Math.max(1, rect.height)) * 2 - 1),
     };
+
+    if (!reducedMotion && e.pointerType !== 'touch' && isDesktopViewport) {
+      const nearRight = ratioX >= 0.48;
+      setGhostFocused((prev) => (prev !== nearRight ? nearRight : prev));
+    }
   };
 
   const handleHeroPointerLeave = () => {
     pointerNdcRef.current = { x: 0, y: 0 };
+    setGhostFocused(false);
   };
 
   // Subtle magnetic pull on CONTACT ME button
@@ -177,6 +267,17 @@ export const HeroSection: React.FC = () => {
     }
   };
 
+  const ghostBaseOpacity = isDesktopViewport
+    ? ghostFocused
+      ? 0.9
+      : 0.8
+    : 0.35;
+
+  const ghostFilter =
+    isDesktopViewport && ghostFocused && !reducedMotion
+      ? 'grayscale(70%) contrast(1.18) brightness(0.96)'
+      : 'grayscale(100%) contrast(1.12) brightness(0.92)';
+
   return (
     <section
       id="top"
@@ -186,7 +287,49 @@ export const HeroSection: React.FC = () => {
       className="relative min-h-[calc(100vh-72px)] w-full bg-[#000000] text-[#FAFAFA] flex flex-col justify-between overflow-hidden"
       aria-labelledby="hero-heading"
     >
-      {/* Interactive Monochrome Three.js Data Wave Background */}
+      {/* 1. Ghost Blend Portrait Layer (top-right, full height, auto aspect width, below 3D Data Wave) */}
+      <div
+        ref={ghostParallaxRef}
+        className="pointer-events-none absolute top-0 right-0 h-full w-auto z-[1] will-change-transform"
+        aria-hidden="true"
+      >
+        <motion.div
+          initial={reducedMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.06 }}
+          animate={
+            preloaderDone
+              ? { opacity: 1, scale: 1 }
+              : { opacity: 0, scale: 1.06 }
+          }
+          transition={{
+            duration: reducedMotion ? 0 : 1.6,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="h-full w-auto will-change-transform"
+        >
+          <div
+            className="h-full w-auto hero-ghost-mask"
+            style={{
+              opacity: ghostBaseOpacity,
+              filter: ghostFilter,
+              transition: reducedMotion
+                ? 'none'
+                : 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
+            }}
+          >
+            <img
+              src={portraitWebp}
+              alt=""
+              width={576}
+              height={952}
+              decoding="async"
+              fetchPriority="high"
+              className="block h-full w-auto max-w-none object-cover object-right-top hero-ghost-idle-drift select-none"
+            />
+          </div>
+        </motion.div>
+      </div>
+
+      {/* 2. Interactive Monochrome Three.js Data Wave Background (renders ABOVE ghost portrait) */}
       <HeroStudioCanvas pointerNdcRef={pointerNdcRef} />
 
       {/* 4. Main Studio Editorial Content Layer (pointer-events-none wrapper lets canvas drag freely) */}
@@ -259,12 +402,9 @@ export const HeroSection: React.FC = () => {
                 {renderCharSpans('M.Sc. in Data Science')}
               </strong>
               {renderCharSpans(
-                ' — passionate about crafting bold web apps, AI solutions & '
+                ' — passionate about crafting bold web apps, AI solutions '
               )}
-              <strong className="font-semibold text-[#FAFAFA]">
-                {renderCharSpans('gokalifree.in')}
-              </strong>
-              {renderCharSpans('.')}
+             
             </p>
 
             {/* JetBrains Mono Metadata Line with Terminal Decode */}

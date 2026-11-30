@@ -39,6 +39,7 @@ export const MobileStorytelling: React.FC = () => {
     setTimeout(() => {
       setIntroVisible(false);
       triggerHeroReveal();
+      window.dispatchEvent(new CustomEvent('portfolio-preloader-done'));
     }, 450);
   };
 

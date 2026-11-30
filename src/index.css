@@ -115,12 +115,42 @@ textarea,
   will-change: transform, opacity, clip-path;
 }
 
+/* Hero Ghost Portrait Blend Mask & 12s Idle Drift */
+.hero-ghost-mask {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, transparent 6%, black 51%, black 100%),
+    linear-gradient(to bottom, transparent 0%, black 10%, black 84%, rgba(0, 0, 0, 0.25) 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, transparent 6%, black 51%, black 100%),
+    linear-gradient(to bottom, transparent 0%, black 10%, black 84%, rgba(0, 0, 0, 0.25) 100%);
+  mask-composite: intersect;
+}
+
+@keyframes heroGhostDrift {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+.hero-ghost-idle-drift {
+  animation: heroGhostDrift 12s ease-in-out infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .studio-clip-reveal {
     animation: none !important;
     clip-path: none !important;
     transform: none !important;
     opacity: 1 !important;
+  }
+  .hero-ghost-idle-drift {
+    animation: none !important;
+    transform: none !important;
   }
   .hero-studio-cta::after {
     display: none;
