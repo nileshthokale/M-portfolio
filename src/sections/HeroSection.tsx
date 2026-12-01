@@ -24,6 +24,8 @@ export const HeroSection: React.FC = () => {
   const titleWrapRef = useRef<HTMLDivElement | null>(null);
   const bottomRowRef = useRef<HTMLDivElement | null>(null);
   const ghostParallaxRef = useRef<HTMLDivElement | null>(null);
+  const backdropColourRef = useRef<HTMLImageElement | null>(null);
+  const portraitColourRef = useRef<HTMLImageElement | null>(null);
   const ctaRef = useRef<HTMLAnchorElement | null>(null);
   const metadataRef = useRef<HTMLParagraphElement | null>(null);
   const pointerNdcRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
@@ -237,6 +239,29 @@ export const HeroSection: React.FC = () => {
       y: -((y / Math.max(1, rect.height)) * 2 - 1),
     };
 
+    // Colour reveal: each photo layer is black-and-white, with a full-colour
+    // copy on top masked to a soft circle that follows the cursor.
+    if (!reducedMotion && e.pointerType !== 'touch') {
+      const bd = backdropColourRef.current;
+      if (bd) {
+        const m = `radial-gradient(circle 210px at ${x.toFixed(0)}px ${y.toFixed(0)}px, black 52%, transparent 72%)`;
+        bd.style.opacity = '1';
+        bd.style.maskImage = m;
+        bd.style.setProperty('-webkit-mask-image', m);
+      }
+      const wrap = ghostParallaxRef.current;
+      const pc = portraitColourRef.current;
+      if (wrap && pc) {
+        const wr = wrap.getBoundingClientRect();
+        const lx = e.clientX - wr.left;
+        const ly = e.clientY - wr.top;
+        const m = `radial-gradient(circle 210px at ${lx.toFixed(0)}px ${ly.toFixed(0)}px, black 52%, transparent 72%)`;
+        pc.style.opacity = '1';
+        pc.style.maskImage = m;
+        pc.style.setProperty('-webkit-mask-image', m);
+      }
+    }
+
     if (!reducedMotion && e.pointerType !== 'touch' && isDesktopViewport) {
       const nearRight = ratioX >= 0.48;
       setGhostFocused((prev) => (prev !== nearRight ? nearRight : prev));
@@ -246,6 +271,8 @@ export const HeroSection: React.FC = () => {
   const handleHeroPointerLeave = () => {
     pointerNdcRef.current = { x: 0, y: 0 };
     setGhostFocused(false);
+    if (backdropColourRef.current) backdropColourRef.current.style.opacity = '0';
+    if (portraitColourRef.current) portraitColourRef.current.style.opacity = '0';
   };
 
   // Subtle magnetic pull on CONTACT ME button
@@ -275,8 +302,8 @@ export const HeroSection: React.FC = () => {
 
   const portraitFilter =
     isDesktopViewport && ghostFocused && !reducedMotion
-      ? 'contrast(1.08) brightness(1) saturate(1.15)'
-      : 'contrast(1.05) brightness(0.98) saturate(1.05)';
+      ? 'grayscale(100%) contrast(1.14) brightness(1)'
+      : 'grayscale(100%) contrast(1.08) brightness(0.96)';
 
   return (
     <section
@@ -299,7 +326,7 @@ export const HeroSection: React.FC = () => {
             duration: reducedMotion ? 0 : 1.6,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="h-full w-full"
+          className="relative h-full w-full"
         >
           <img
             src={portraitWebp}
@@ -308,7 +335,23 @@ export const HeroSection: React.FC = () => {
             height={952}
             decoding="async"
             className="block h-full w-full object-cover object-right-top scale-[1.18] select-none"
-            style={{ filter: 'blur(26px) brightness(0.5) saturate(1.1)' }}
+            style={{ filter: 'blur(26px) brightness(0.5) saturate(1.1) grayscale(100%)' }}
+          />
+          {/* Full-colour copy, revealed in a soft circle at the cursor */}
+          <img
+            ref={backdropColourRef}
+            src={portraitWebp}
+            alt=""
+            width={576}
+            height={952}
+            decoding="async"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 block h-full w-full object-cover object-right-top scale-[1.18] select-none"
+            style={{
+              filter: 'blur(26px) brightness(0.5) saturate(1.1)',
+              opacity: 0,
+              transition: 'opacity 0.45s ease',
+            }}
           />
         </motion.div>
         {/* Dark gradients keep the left-side text perfectly readable over the photo */}
@@ -336,13 +379,12 @@ export const HeroSection: React.FC = () => {
           className="h-full w-auto will-change-transform"
         >
           <div
-            className="h-full w-auto hero-fullscreen-mask"
+            className="relative h-full w-auto hero-fullscreen-mask"
             style={{
               opacity: portraitBaseOpacity,
-              filter: portraitFilter,
               transition: reducedMotion
                 ? 'none'
-                : 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
+                : 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
             }}
           >
             <img
@@ -353,6 +395,24 @@ export const HeroSection: React.FC = () => {
               decoding="async"
               fetchPriority="high"
               className="block h-full w-auto max-w-none object-cover object-right-top hero-ghost-idle-drift select-none"
+              style={{
+                filter: portraitFilter,
+                transition: reducedMotion
+                  ? 'none'
+                  : 'filter 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
+              }}
+            />
+            {/* Full-colour copy, revealed in a soft circle at the cursor */}
+            <img
+              ref={portraitColourRef}
+              src={portraitWebp}
+              alt=""
+              width={576}
+              height={952}
+              decoding="async"
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 block h-full w-full object-cover object-right-top hero-ghost-idle-drift select-none"
+              style={{ opacity: 0, transition: 'opacity 0.45s ease' }}
             />
           </div>
         </motion.div>
