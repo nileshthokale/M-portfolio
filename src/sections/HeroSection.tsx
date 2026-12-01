@@ -240,10 +240,20 @@ export const HeroSection: React.FC = () => {
     };
 
     // Colour reveal: each photo layer is black-and-white, with a full-colour
-    // copy on top. Hovering the hero fades the WHOLE photo to colour.
+    // copy on top. Hovering THE PHOTO (right side) fades the whole photo to
+    // colour; hovering the text/left side leaves it black-and-white.
     if (!reducedMotion && e.pointerType !== 'touch') {
-      if (backdropColourRef.current) backdropColourRef.current.style.opacity = '1';
-      if (portraitColourRef.current) portraitColourRef.current.style.opacity = '1';
+      const wrap = ghostParallaxRef.current;
+      let overPhoto = false;
+      if (wrap) {
+        const wr = wrap.getBoundingClientRect();
+        overPhoto =
+          e.clientX >= wr.left && e.clientX <= wr.right &&
+          e.clientY >= wr.top && e.clientY <= wr.bottom;
+      }
+      const v = overPhoto ? '1' : '0';
+      if (backdropColourRef.current) backdropColourRef.current.style.opacity = v;
+      if (portraitColourRef.current) portraitColourRef.current.style.opacity = v;
     }
 
     if (!reducedMotion && e.pointerType !== 'touch' && isDesktopViewport) {
@@ -400,6 +410,16 @@ export const HeroSection: React.FC = () => {
             />
           </div>
         </motion.div>
+        {/* Melt overlay: darkens the portrait's left edge so the photo blends
+            into the hero background instead of looking pasted on */}
+        <div
+          className="pointer-events-none absolute inset-y-0 left-0 w-[85%]"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.82) 16%, rgba(0,0,0,0.38) 52%, rgba(0,0,0,0) 100%)',
+          }}
+          aria-hidden="true"
+        />
       </div>
 
       {/* 2. Interactive Monochrome Three.js Data Wave Background (renders above the blurred backdrop, below the sharp portrait) */}
