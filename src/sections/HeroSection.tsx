@@ -316,10 +316,10 @@ export const HeroSection: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30" />
       </div>
 
-      {/* 1. Full-Screen Colour Portrait Layer (sharp, top-right, full height, below 3D Data Wave) */}
+      {/* 1. Full-Screen Colour Portrait Layer (sharp, top-right, full height, ABOVE the 3D Data Wave so the wave animation never draws on the photo) */}
       <div
         ref={ghostParallaxRef}
-        className="pointer-events-none absolute top-0 right-0 h-full w-auto z-[1] will-change-transform"
+        className="pointer-events-none absolute top-0 right-0 h-full w-auto z-[10] will-change-transform"
         aria-hidden="true"
       >
         <motion.div
@@ -358,7 +358,7 @@ export const HeroSection: React.FC = () => {
         </motion.div>
       </div>
 
-      {/* 2. Interactive Monochrome Three.js Data Wave Background (renders ABOVE ghost portrait) */}
+      {/* 2. Interactive Monochrome Three.js Data Wave Background (renders above the blurred backdrop, below the sharp portrait) */}
       <HeroStudioCanvas pointerNdcRef={pointerNdcRef} />
 
       {/* 4. Main Studio Editorial Content Layer (pointer-events-none wrapper lets canvas drag freely) */}
