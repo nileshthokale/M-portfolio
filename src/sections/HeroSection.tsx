@@ -240,26 +240,10 @@ export const HeroSection: React.FC = () => {
     };
 
     // Colour reveal: each photo layer is black-and-white, with a full-colour
-    // copy on top masked to a soft circle that follows the cursor.
+    // copy on top. Hovering the hero fades the WHOLE photo to colour.
     if (!reducedMotion && e.pointerType !== 'touch') {
-      const bd = backdropColourRef.current;
-      if (bd) {
-        const m = `radial-gradient(circle 210px at ${x.toFixed(0)}px ${y.toFixed(0)}px, black 52%, transparent 72%)`;
-        bd.style.opacity = '1';
-        bd.style.maskImage = m;
-        bd.style.setProperty('-webkit-mask-image', m);
-      }
-      const wrap = ghostParallaxRef.current;
-      const pc = portraitColourRef.current;
-      if (wrap && pc) {
-        const wr = wrap.getBoundingClientRect();
-        const lx = e.clientX - wr.left;
-        const ly = e.clientY - wr.top;
-        const m = `radial-gradient(circle 210px at ${lx.toFixed(0)}px ${ly.toFixed(0)}px, black 52%, transparent 72%)`;
-        pc.style.opacity = '1';
-        pc.style.maskImage = m;
-        pc.style.setProperty('-webkit-mask-image', m);
-      }
+      if (backdropColourRef.current) backdropColourRef.current.style.opacity = '1';
+      if (portraitColourRef.current) portraitColourRef.current.style.opacity = '1';
     }
 
     if (!reducedMotion && e.pointerType !== 'touch' && isDesktopViewport) {
@@ -337,7 +321,7 @@ export const HeroSection: React.FC = () => {
             className="block h-full w-full object-cover object-right-top scale-[1.18] select-none"
             style={{ filter: 'blur(26px) brightness(0.5) saturate(1.1) grayscale(100%)' }}
           />
-          {/* Full-colour copy, revealed in a soft circle at the cursor */}
+          {/* Full-colour copy, faded in over the whole photo on hover */}
           <img
             ref={backdropColourRef}
             src={portraitWebp}
@@ -350,7 +334,7 @@ export const HeroSection: React.FC = () => {
             style={{
               filter: 'blur(26px) brightness(0.5) saturate(1.1)',
               opacity: 0,
-              transition: 'opacity 0.45s ease',
+              transition: 'opacity 0.6s ease',
             }}
           />
         </motion.div>
@@ -402,7 +386,7 @@ export const HeroSection: React.FC = () => {
                   : 'filter 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
               }}
             />
-            {/* Full-colour copy, revealed in a soft circle at the cursor */}
+            {/* Full-colour copy, faded in over the whole photo on hover */}
             <img
               ref={portraitColourRef}
               src={portraitWebp}
@@ -412,7 +396,7 @@ export const HeroSection: React.FC = () => {
               decoding="async"
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 block h-full w-full object-cover object-right-top hero-ghost-idle-drift select-none"
-              style={{ opacity: 0, transition: 'opacity 0.45s ease' }}
+              style={{ opacity: 0, transition: 'opacity 0.6s ease' }}
             />
           </div>
         </motion.div>
