@@ -57,12 +57,11 @@ export const HeroStudioCanvas: React.FC<HeroStudioCanvasProps> = ({
     renderer.setClearColor(0x09090b, 0);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x09090b, 0.095);
+    scene.fog = new THREE.FogExp2(0x09090b, 0.065);
 
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
     camera.position.set(0, 0.2, 6.8);
 
-    // Monochrome Studio Lighting
     const ambient = new THREE.AmbientLight(0xffffff, 0.65);
     const keyLight = new THREE.DirectionalLight(0xfafafa, 1.5);
     keyLight.position.set(5, 6, 6);
@@ -75,51 +74,101 @@ export const HeroStudioCanvas: React.FC<HeroStudioCanvasProps> = ({
 
     const dotTexture = createCircularDotTexture();
 
-    // Data Wave: 3D undulating dot-matrix grid with cursor ripple
-    const waveGroup = new THREE.Group();
-    const planeGeo = new THREE.PlaneGeometry(11.5, 7.6, 56, 36);
-    planeGeo.rotateX(-Math.PI * 0.38);
+    // Interactive Neural / Cyber Particle Network with dynamic synaptic lines & pulses
+    const neuralGroup = new THREE.Group();
+    const NODE_COUNT = 74;
+    const MAX_SEGMENTS = NODE_COUNT * NODE_COUNT;
+    const CONNECT_DIST = 1.85;
 
-    const posAttr = planeGeo.attributes.position as THREE.BufferAttribute;
-    const basePositions = new Float32Array(posAttr.array.length);
-    basePositions.set(posAttr.array);
+    const nodePositions = new Float32Array(NODE_COUNT * 3);
+    const nodeHomes = new Float32Array(NODE_COUNT * 3);
+    const nodePhases = new Float32Array(NODE_COUNT * 3);
+    const nodeColors = new Float32Array(NODE_COUNT * 3);
 
-    const wavePointsMat = new THREE.PointsMaterial({
-      color: 0xd4d4d8,
-      size: 0.085,
+    const palette = [
+      new THREE.Color(0xfafafa),
+      new THREE.Color(0xa78bfa), // soft violet
+      new THREE.Color(0xf472b6), // soft pink
+      new THREE.Color(0x94a3b8),
+    ];
+
+    for (let i = 0; i < NODE_COUNT; i++) {
+      const i3 = i * 3;
+      // Evenly stratified grid + jitter so nodes never clump into one corner
+      const cols = 10;
+      const rows = Math.ceil(NODE_COUNT / cols);
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      const hx = ((col + 0.5) / cols - 0.52) * 8.6 + (Math.random() - 0.5) * 0.7;
+      const hy = ((row + 0.5) / rows - 0.5) * 4.8 + (Math.random() - 0.5) * 0.55;
+      const hz = (Math.random() - 0.5) * 2.8;
+
+      nodePositions[i3] = nodeHomes[i3] = hx;
+      nodePositions[i3 + 1] = nodeHomes[i3 + 1] = hy;
+      nodePositions[i3 + 2] = nodeHomes[i3 + 2] = hz;
+
+      nodePhases[i3] = Math.random() * Math.PI * 2;
+      nodePhases[i3 + 1] = 0.35 + Math.random() * 0.45;
+      nodePhases[i3 + 2] = 0.25 + Math.random() * 0.35;
+
+      const c = palette[i % palette.length];
+      nodeColors[i3] = c.r;
+      nodeColors[i3 + 1] = c.g;
+      nodeColors[i3 + 2] = c.b;
+    }
+
+    const nodesGeo = new THREE.BufferGeometry();
+    const nodesPosAttr = new THREE.BufferAttribute(nodePositions, 3);
+    nodesGeo.setAttribute('position', nodesPosAttr);
+    nodesGeo.setAttribute('color', new THREE.BufferAttribute(nodeColors, 3));
+
+    const nodesMat = new THREE.PointsMaterial({
+      size: 0.14,
       map: dotTexture ?? undefined,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.9,
       alphaTest: 0.02,
-      transparent: true,
-      opacity: 0.72,
       depthWrite: false,
-      sizeAttenuation: true,
+      blending: THREE.AdditiveBlending,
     });
-    const wavePoints = new THREE.Points(planeGeo, wavePointsMat);
-    waveGroup.add(wavePoints);
+    const nodesMesh = new THREE.Points(nodesGeo, nodesMat);
+    neuralGroup.add(nodesMesh);
 
-    const latticeMat = new THREE.MeshBasicMaterial({
-      color: 0x3f3f46,
-      wireframe: true,
+    const linePositions = new Float32Array(MAX_SEGMENTS * 6);
+    const lineColors = new Float32Array(MAX_SEGMENTS * 6);
+    const linesGeo = new THREE.BufferGeometry();
+    const linePosAttr = new THREE.BufferAttribute(linePositions, 3);
+    const lineColAttr = new THREE.BufferAttribute(lineColors, 3);
+    linesGeo.setAttribute('position', linePosAttr);
+    linesGeo.setAttribute('color', lineColAttr);
+    linesGeo.setDrawRange(0, 0);
+
+    const linesMat = new THREE.LineBasicMaterial({
+      vertexColors: true,
       transparent: true,
-      opacity: 0.14,
+      opacity: 0.44,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
     });
-    const latticeMesh = new THREE.Mesh(planeGeo, latticeMat);
-    waveGroup.add(latticeMesh);
+    const linesMesh = new THREE.LineSegments(linesGeo, linesMat);
+    neuralGroup.add(linesMesh);
 
-    waveGroup.position.y = -0.35;
-    waveGroup.rotation.z = -0.06;
-    rootAnchor.add(waveGroup);
+    rootAnchor.add(neuralGroup);
 
     const updateSize = () => {
       if (!renderer || !container) return;
       const w = container.clientWidth || window.innerWidth;
       const h = container.clientHeight || window.innerHeight;
+      const aspect = w / Math.max(1, h);
       renderer.setSize(w, h, false);
-      camera.aspect = w / Math.max(1, h);
+      camera.aspect = aspect;
+      // Pull camera back on narrow portrait viewports so the full network fits cleanly on mobile
+      camera.position.z = aspect < 1 ? Math.min(11.8, Math.max(7.4, 5.4 / Math.max(0.45, aspect))) : 6.8;
       camera.updateProjectionMatrix();
 
       const isDesktop = w >= 1024;
-      rootAnchor.position.set(isDesktop ? 1.05 : 0, isDesktop ? -0.35 : -0.55, 0);
+      rootAnchor.position.set(isDesktop ? -0.25 : 0, isDesktop ? 0 : -0.1, 0);
     };
 
     renderer.domElement.style.width = '100%';
@@ -128,7 +177,6 @@ export const HeroStudioCanvas: React.FC<HeroStudioCanvasProps> = ({
     container.appendChild(renderer.domElement);
     updateSize();
 
-    // Drag rotation & parallax inertia state
     let isDragging = false;
     let lastPointer = { x: 0, y: 0 };
     let dragRot = { x: 0, y: 0 };
@@ -178,7 +226,7 @@ export const HeroStudioCanvas: React.FC<HeroStudioCanvasProps> = ({
       rafId = requestAnimationFrame(animate);
       const dt = Math.min(0.05, (now - lastFrame) / 1000);
       lastFrame = now;
-      const elapsed = (now - startTime) / 1000;
+      const t = (now - startTime) / 1000;
 
       const p = pointerNdcRef.current;
       const targetParallaxX = -p.y * 0.18;
@@ -196,33 +244,89 @@ export const HeroStudioCanvas: React.FC<HeroStudioCanvasProps> = ({
       rootAnchor.rotation.x = parallaxRot.x + dragRot.x;
       rootAnchor.rotation.y = parallaxRot.y + dragRot.y;
 
-      // Undulating sine-wave field with cursor ripple
-      const arr = posAttr.array as Float32Array;
-      const t = reducedMotion ? 0 : elapsed;
-      const cursorX = p.x * 3.8;
-      const cursorZ = -p.y * 2.5;
-
-      for (let i = 0; i < posAttr.count; i++) {
-        const i3 = i * 3;
-        const bx = basePositions[i3];
-        const by = basePositions[i3 + 1];
-        const bz = basePositions[i3 + 2];
-
-        const waveA = Math.sin(bx * 0.72 + t * 1.15) * 0.32;
-        const waveB = Math.cos(bz * 0.85 - t * 0.9) * 0.24;
-
-        const dx = bx - cursorX;
-        const dz = bz - cursorZ;
-        const dist = Math.sqrt(dx * dx + dz * dz);
-        const ripple = Math.exp(-dist * 0.45) * Math.sin(dist * 2.6 - t * 3.2) * 0.38;
-
-        arr[i3 + 1] = by + waveA + waveB + ripple;
-      }
-      posAttr.needsUpdate = true;
+      const cursorX = p.x * 4.0;
+      const cursorY = p.y * 2.2;
+      const hasPointer = Math.abs(p.x) > 0.001 || Math.abs(p.y) > 0.001;
 
       if (!reducedMotion) {
-        waveGroup.rotation.y = Math.sin(t * 0.14) * 0.08;
+        for (let i = 0; i < NODE_COUNT; i++) {
+          const i3 = i * 3;
+          const phase = nodePhases[i3];
+          const speedX = nodePhases[i3 + 1];
+          const speedY = nodePhases[i3 + 2];
+
+          // Smooth organic orbit around each node's stratified home position (never clumps)
+          let tx = nodeHomes[i3] + Math.sin(t * speedX + phase) * 0.48;
+          let ty = nodeHomes[i3 + 1] + Math.cos(t * speedY + phase * 1.3) * 0.42;
+          const tz = nodeHomes[i3 + 2] + Math.sin(t * 0.4 + phase) * 0.28;
+
+          // Gentle cursor repulsion ripple when pointer is active
+          if (hasPointer) {
+            const dx = tx - cursorX;
+            const dy = ty - cursorY;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            const radius = 1.9;
+            if (dist < radius && dist > 0.001) {
+              const push = (1 - dist / radius) * 0.55;
+              tx += (dx / dist) * push;
+              ty += (dy / dist) * push;
+            }
+          }
+
+          const lerp = Math.min(1, dt * 6);
+          nodePositions[i3] += (tx - nodePositions[i3]) * lerp;
+          nodePositions[i3 + 1] += (ty - nodePositions[i3 + 1]) * lerp;
+          nodePositions[i3 + 2] += (tz - nodePositions[i3 + 2]) * lerp;
+        }
+        nodesPosAttr.needsUpdate = true;
       }
+
+      let vertexIdx = 0;
+      for (let i = 0; i < NODE_COUNT; i++) {
+        const i3 = i * 3;
+        const ax = nodePositions[i3];
+        const ay = nodePositions[i3 + 1];
+        const az = nodePositions[i3 + 2];
+
+        for (let j = i + 1; j < NODE_COUNT; j++) {
+          const j3 = j * 3;
+          const bx = nodePositions[j3];
+          const by = nodePositions[j3 + 1];
+          const bz = nodePositions[j3 + 2];
+
+          const dx = ax - bx;
+          const dy = ay - by;
+          const dz = az - bz;
+          const distSq = dx * dx + dy * dy + dz * dz;
+
+          if (distSq < CONNECT_DIST * CONNECT_DIST) {
+            const alpha = 1 - Math.sqrt(distSq) / CONNECT_DIST;
+            const k = vertexIdx * 3;
+            linePositions[k] = ax;
+            linePositions[k + 1] = ay;
+            linePositions[k + 2] = az;
+            linePositions[k + 3] = bx;
+            linePositions[k + 4] = by;
+            linePositions[k + 5] = bz;
+
+            const pulse = 0.55 + 0.45 * Math.sin(t * 2.4 + (i + j) * 0.4);
+            const r = 0.52 * alpha * pulse;
+            const g = 0.44 * alpha * pulse;
+            const b = 0.92 * alpha * pulse;
+            lineColors[k] = r;
+            lineColors[k + 1] = g;
+            lineColors[k + 2] = b;
+            lineColors[k + 3] = r * 0.85;
+            lineColors[k + 4] = g * 0.95;
+            lineColors[k + 5] = b;
+
+            vertexIdx += 2;
+          }
+        }
+      }
+      linesGeo.setDrawRange(0, vertexIdx);
+      linePosAttr.needsUpdate = true;
+      lineColAttr.needsUpdate = true;
 
       renderer?.render(scene, camera);
     };
@@ -238,10 +342,11 @@ export const HeroStudioCanvas: React.FC<HeroStudioCanvasProps> = ({
       window.removeEventListener('resize', updateSize);
       motionMq?.removeEventListener?.('change', onMotionChange);
 
-      rootAnchor.remove(waveGroup);
-      planeGeo.dispose();
-      wavePointsMat.dispose();
-      latticeMat.dispose();
+      rootAnchor.remove(neuralGroup);
+      nodesGeo.dispose();
+      nodesMat.dispose();
+      linesGeo.dispose();
+      linesMat.dispose();
       dotTexture?.dispose();
 
       if (renderer) {
@@ -256,7 +361,7 @@ export const HeroStudioCanvas: React.FC<HeroStudioCanvasProps> = ({
   return (
     <div
       ref={mountRef}
-      className="absolute inset-0 z-[5] opacity-55 lg:opacity-100 cursor-grab active:cursor-grabbing select-none"
+      className="absolute inset-0 z-[5] opacity-55 lg:opacity-95 cursor-grab active:cursor-grabbing select-none"
       aria-hidden="true"
     />
   );

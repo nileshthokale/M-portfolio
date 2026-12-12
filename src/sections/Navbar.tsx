@@ -22,6 +22,7 @@ const renderCharSpans = (text: string) => {
 export const Navbar: React.FC<NavbarProps> = ({ onNavigateHome }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   const scrollYRef = useRef<number>(0);
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
@@ -30,7 +31,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateHome }) => {
 
   useEffect(() => {
     setMounted(true);
+    const onScroll = () => {
+      setScrolled((window.scrollY || window.pageYOffset || 0) > 24);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
+      window.removeEventListener('scroll', onScroll);
       // Ensure body scroll is cleanly unlocked if component unmounts while menu is open
       document.body.style.position = '';
       document.body.style.top = '';
@@ -200,7 +207,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateHome }) => {
     <header
       id="navbar-header"
       data-swarm-target="nav-header"
-      className="sticky top-0 z-40 w-full bg-[#09090B]/85 backdrop-blur-md border-b border-[#27272A] transition-opacity duration-300"
+      className={`fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300 ${
+        scrolled
+          ? 'bg-black/35 backdrop-blur-md border-b border-white/10'
+          : 'bg-transparent border-b border-transparent'
+      }`}
     >
       <div className="max-w-[1380px] mx-auto flex items-center justify-between gap-6 px-4 sm:px-8 lg:px-12 py-3.5 sm:py-4">
         {/* Zone 1: Brand Wordmark */}
@@ -242,7 +253,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateHome }) => {
             target="_blank"
             rel="noopener noreferrer"
             data-swarm-target="nav-resume"
-            className="hidden sm:inline-flex items-center justify-center min-h-[40px] px-4 py-2 font-['JetBrains_Mono',monospace] text-[11px] font-medium uppercase tracking-[0.14em] text-[#FAFAFA] bg-[#18181B] rounded-full border border-[#27272A] hover:border-[#52525B] hover:bg-[#27272A]/60 active:scale-95 transition-all whitespace-nowrap shrink-0 touch-manipulation"
+            className="hidden sm:inline-flex items-center justify-center min-h-[40px] px-4 py-2 font-['JetBrains_Mono',monospace] text-[11px] font-medium uppercase tracking-[0.14em] text-[#FAFAFA] bg-white/[0.06] backdrop-blur-sm rounded-full border border-white/15 hover:border-white/35 hover:bg-white/[0.12] active:scale-95 transition-all whitespace-nowrap shrink-0 touch-manipulation"
           >
             RESUME PDF
           </a>
@@ -251,7 +262,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigateHome }) => {
             ref={menuTriggerRef}
             type="button"
             onClick={toggleMenu}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-[#18181B] border border-[#27272A] text-[#FAFAFA] active:scale-90 active:bg-[#27272A] transition-all touch-manipulation cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/[0.06] backdrop-blur-sm border border-white/15 text-[#FAFAFA] active:scale-90 active:bg-white/[0.15] transition-all touch-manipulation cursor-pointer"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation-dialog"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}

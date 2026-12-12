@@ -22,7 +22,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
     PORTFOLIO_DATA.projects.find((p) => p.slug === nextSlug) || PORTFOLIO_DATA.projects[0];
 
   return (
-    <article className="min-h-screen bg-[#05060a] text-[#eef0f5] pt-8 pb-24 px-5 sm:px-8">
+    <article className="min-h-screen bg-[#05060a] text-[#eef0f5] pt-24 sm:pt-28 pb-24 px-5 sm:px-8">
       <div className="max-w-[1280px] mx-auto">
         {/* Top Back Navigation */}
         <div className="flex items-center justify-between gap-4 pb-6 border-b border-white/15">

@@ -305,7 +305,7 @@ export const HeroSection: React.FC = () => {
       ref={sectionRef}
       onPointerMove={handleHeroPointerMove}
       onPointerLeave={handleHeroPointerLeave}
-      className="relative min-h-[calc(100vh-72px)] w-full bg-[#000000] text-[#FAFAFA] flex flex-col justify-between overflow-hidden"
+      className="relative min-h-screen w-full bg-[#000000] text-[#FAFAFA] flex flex-col justify-between overflow-hidden"
       aria-labelledby="hero-heading"
     >
       {/* 0. Full-Screen Colour Backdrop (Idea 4: the portrait, blurred and darkened, fills the whole hero) */}
@@ -373,7 +373,7 @@ export const HeroSection: React.FC = () => {
           className="h-full w-auto will-change-transform"
         >
           <div
-            className="relative h-full w-auto hero-fullscreen-mask"
+            className="relative h-full w-auto overflow-hidden hero-fullscreen-mask"
             style={{
               opacity: portraitBaseOpacity,
               transition: reducedMotion
@@ -381,52 +381,53 @@ export const HeroSection: React.FC = () => {
                 : 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
             }}
           >
-            <img
-              src={portraitWebp}
-              alt=""
-              width={576}
-              height={952}
-              decoding="async"
-              fetchPriority="high"
-              className="block h-full w-auto max-w-none object-cover object-right-top hero-ghost-idle-drift select-none"
-              style={{
-                filter: portraitFilter,
-                transition: reducedMotion
-                  ? 'none'
-                  : 'filter 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
-              }}
-            />
-            {/* Full-colour copy, faded in over the whole photo on hover */}
-            <img
-              ref={portraitColourRef}
-              src={portraitWebp}
-              alt=""
-              width={576}
-              height={952}
-              decoding="async"
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 block h-full w-full object-cover object-right-top hero-ghost-idle-drift select-none"
-              style={{ opacity: 0, transition: 'opacity 0.6s ease' }}
-            />
+            <div
+              className="relative h-full w-auto"
+              style={{ clipPath: 'inset(0 0 0 6%)' }}
+            >
+              <img
+                src={portraitWebp}
+                alt=""
+                width={576}
+                height={952}
+                decoding="async"
+                fetchPriority="high"
+                className="block h-full w-auto max-w-none object-cover object-right-top hero-ghost-idle-drift select-none"
+                style={{
+                  filter: portraitFilter,
+                  transition: reducedMotion
+                    ? 'none'
+                    : 'filter 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
+                }}
+              />
+              {/* Full-colour copy, faded in over the whole photo on hover */}
+              <img
+                ref={portraitColourRef}
+                src={portraitWebp}
+                alt=""
+                width={576}
+                height={952}
+                decoding="async"
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 block h-full w-full object-cover object-right-top hero-ghost-idle-drift select-none"
+                style={{ opacity: 0, transition: 'opacity 0.6s ease' }}
+              />
+            </div>
           </div>
         </motion.div>
-        {/* Melt overlay: darkens the portrait's left edge so the photo blends
-            into the hero background instead of looking pasted on */}
-        <div
-          className="pointer-events-none absolute inset-y-0 left-0 w-[85%]"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.82) 16%, rgba(0,0,0,0.38) 52%, rgba(0,0,0,0) 100%)',
-          }}
-          aria-hidden="true"
-        />
       </div>
 
-      {/* 2. Interactive Monochrome Three.js Data Wave Background (renders above the blurred backdrop, below the sharp portrait) */}
+      {/* Bottom fade so the portrait & backdrop melt smoothly into the next section */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 z-[11] bg-gradient-to-t from-black/80 to-transparent"
+        aria-hidden="true"
+      />
+
+      {/* 2. Interactive 3D Neural Network Background (renders above the blurred backdrop, below the sharp portrait) */}
       <HeroStudioCanvas pointerNdcRef={pointerNdcRef} />
 
       {/* 4. Main Studio Editorial Content Layer (pointer-events-none wrapper lets canvas drag freely) */}
-      <div className="pointer-events-none relative z-20 w-full max-w-[1380px] mx-auto flex-1 flex flex-col justify-between px-4 sm:px-8 lg:px-12 pt-12 sm:pt-16 lg:pt-24 pb-6">
+      <div className="pointer-events-none relative z-20 w-full max-w-[1380px] mx-auto flex-1 flex flex-col justify-between px-4 sm:px-8 lg:px-12 pt-24 sm:pt-28 lg:pt-32 pb-6">
         {/* Top Row (Desktop: Full-Width Centered Single-Line Banner; Mobile: Left-Aligned 2-Line Stack) */}
         <div ref={titleWrapRef} className="w-full text-left md:text-center will-change-transform">
           <h1
