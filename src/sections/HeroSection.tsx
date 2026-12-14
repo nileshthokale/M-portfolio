@@ -356,7 +356,7 @@ export const HeroSection: React.FC = () => {
       {/* 1. Full-Screen Colour Portrait Layer (sharp, top-right, full height, ABOVE the 3D Data Wave so the wave animation never draws on the photo) */}
       <div
         ref={ghostParallaxRef}
-        className="pointer-events-none absolute top-0 right-0 h-full w-auto z-[10] will-change-transform"
+        className="pointer-events-none absolute top-0 left-0 right-0 flex h-full w-full justify-center z-[10] will-change-transform lg:left-auto lg:block lg:w-auto"
         aria-hidden="true"
       >
         <motion.div
@@ -392,7 +392,7 @@ export const HeroSection: React.FC = () => {
                 height={952}
                 decoding="async"
                 fetchPriority="high"
-                className="block h-full w-auto max-w-none object-cover object-right-top hero-ghost-idle-drift select-none"
+                className="block h-[92%] w-auto max-w-none object-cover object-right-top hero-ghost-idle-drift select-none lg:h-full"
                 style={{
                   filter: portraitFilter,
                   transition: reducedMotion
@@ -409,7 +409,7 @@ export const HeroSection: React.FC = () => {
                 height={952}
                 decoding="async"
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 block h-full w-full object-cover object-right-top hero-ghost-idle-drift select-none"
+                className="pointer-events-none absolute inset-0 block h-[92%] w-full object-cover object-right-top hero-ghost-idle-drift select-none lg:h-full"
                 style={{ opacity: 0, transition: 'opacity 0.6s ease' }}
               />
             </div>
