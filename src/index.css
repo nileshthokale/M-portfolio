@@ -146,6 +146,34 @@ textarea,
   mask-position: 0 0;
 }
 
+/* Mobile/tablet: the portrait strip is centred, so fade its right edge too */
+@media (max-width: 1023.98px) {
+  .hero-fullscreen-mask {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      transparent 10%,
+      rgba(0, 0, 0, 0.14) 24%,
+      rgba(0, 0, 0, 0.5) 42%,
+      rgba(0, 0, 0, 0.85) 58%,
+      black 72%,
+      black 88%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      transparent 10%,
+      rgba(0, 0, 0, 0.14) 24%,
+      rgba(0, 0, 0, 0.5) 42%,
+      rgba(0, 0, 0, 0.85) 58%,
+      black 72%,
+      black 88%,
+      transparent 100%
+    );
+  }
+}
+
 @keyframes heroGhostDrift {
   0%, 100% {
     transform: scale(1);
