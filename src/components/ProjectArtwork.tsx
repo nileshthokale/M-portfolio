@@ -118,7 +118,7 @@ const GoKaliFreeToolsHub: React.FC = () => {
           </div>
           <span className="flex items-center gap-1.5 text-[10px] text-[#22c55e] font-semibold shrink-0 ml-2">
             <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e] animate-pulse" />
-            119+ LIVE
+            128+ LIVE
           </span>
         </div>
 
@@ -146,7 +146,7 @@ const GoKaliFreeToolsHub: React.FC = () => {
               GO KALI FREE
             </h3>
             <p className="text-[10px] sm:text-[11px] font-mono text-[#94a3b8] mt-0.5">
-              Ethical Hacking &amp; Kali Linux Atlas · 119+ Tools · 164 Commands
+              Ethical Hacking &amp; Kali Linux Atlas · 128+ Tools · 164 Commands
             </p>
           </div>
         </div>
@@ -173,7 +173,7 @@ const GoKaliFreeToolsHub: React.FC = () => {
         className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 shrink-0 text-[11px] font-mono"
       >
         {[
-          { id: 'all', label: 'ALL (119+)' },
+          { id: 'all', label: 'ALL (128+)' },
           { id: 'recon', label: 'RECON' },
           { id: 'web', label: 'WEB SEC' },
           { id: 'exploit', label: 'EXPLOIT' },
@@ -289,7 +289,7 @@ const GoKaliFreeTerminalSimulator: React.FC = () => {
     } else if (lower === 'help') {
       out = 'Commands: tools, nmap, whoami, uname, cat flag.txt, clear, banner';
     } else if (lower.includes('tools')) {
-      out = '119+ Tools: Nmap, Burp, Wireshark, Metasploit, SQLMap, Hydra, John...';
+      out = '128+ Tools: Nmap, Burp, Wireshark, Metasploit, SQLMap, Hydra, John...';
     } else if (lower.includes('nmap')) {
       out = 'Nmap scan report for scanme.gokalifree.in: 22/ssh, 80/http, 443/https open';
     } else if (lower.includes('whoami')) {
@@ -658,6 +658,91 @@ const PMSArtworkWidget: React.FC<{ visual: ProjectPreviewVisual }> = ({ visual }
 };
 
 // ==========================================
+// AUTOANALYST SCENES (Project 03)
+// ==========================================
+const AutoAnalystArtworkWidget: React.FC<{ visual: ProjectPreviewVisual }> = ({ visual }) => {
+  const headerCls =
+    'text-[10px] sm:text-[11px] font-mono-num uppercase tracking-widest text-[#ff9a3c]';
+  const rowCls =
+    'flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2';
+  const nameCls = 'text-xs sm:text-sm text-white truncate';
+  const footCls = 'text-[11px] text-[#eef0f5]/60 mt-1';
+
+  if (visual.id === 'aa-2') {
+    const rows = [
+      { name: 'Executive Style', meta: 'BOARD-READY' },
+      { name: 'Analyst Style', meta: 'FULL DETAIL' },
+      { name: 'Present Style', meta: 'SLIDES' },
+    ];
+    return (
+      <div className="w-full h-full flex flex-col p-4 sm:p-5 gap-2 bg-[#04060e]">
+        <p className={headerCls}>AutoAnalyst · Report Styles</p>
+        {rows.map((r) => (
+          <div key={r.name} className={rowCls}>
+            <span className={nameCls}>{r.name}</span>
+            <span className="text-[10px] font-mono-num shrink-0 text-emerald-400">{r.meta}</span>
+          </div>
+        ))}
+        <p className={footCls}>Five dashboard styles from a single upload.</p>
+      </div>
+    );
+  }
+
+  if (visual.id === 'aa-3') {
+    const rows = [
+      { name: 'Plain-Language Insights', meta: 'AUTO-WRITTEN' },
+      { name: 'Share Link', meta: 'NO RAW ROWS' },
+      { name: 'Guest Trial', meta: '3 SAMPLES FREE' },
+    ];
+    return (
+      <div className="w-full h-full flex flex-col p-4 sm:p-5 gap-2 bg-[#04060e]">
+        <p className={headerCls}>AutoAnalyst · Insights &amp; Privacy</p>
+        {rows.map((r) => (
+          <div key={r.name} className={rowCls}>
+            <span className={nameCls}>{r.name}</span>
+            <span className="text-[10px] font-mono-num shrink-0 text-[#ff9a3c]">{r.meta}</span>
+          </div>
+        ))}
+        <p className={footCls}>No AI guesswork — every number from your actual file.</p>
+      </div>
+    );
+  }
+
+  const kpis = [
+    { label: 'TOTAL SALES', value: '₹4.82L' },
+    { label: 'ORDERS', value: '1,284' },
+    { label: 'AVG ORDER', value: '₹375' },
+    { label: 'GROWTH', value: '+12.4%' },
+  ];
+  const bars = [38, 52, 44, 63, 58, 74, 69, 86, 79, 95];
+  return (
+    <div className="w-full h-full flex flex-col p-4 sm:p-5 gap-3 bg-[#04060e]">
+      <p className={headerCls}>AutoAnalyst · Instant Dashboard (Sample)</p>
+      <div className="grid grid-cols-4 gap-2">
+        {kpis.map((k) => (
+          <div key={k.label} className="rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-2">
+            <p className="text-[9px] sm:text-[10px] font-mono-num uppercase tracking-wider text-[#eef0f5]/55 truncate">
+              {k.label}
+            </p>
+            <p className="text-sm sm:text-lg font-bold text-white leading-tight">{k.value}</p>
+          </div>
+        ))}
+      </div>
+      <div className="flex-1 flex items-end gap-1.5 min-h-[70px]">
+        {bars.map((h, i) => (
+          <div
+            key={i}
+            className="flex-1 rounded-t-md bg-gradient-to-t from-[#ff4fa3]/35 to-[#ff9a3c]/80"
+            style={{ height: `${h}%` }}
+          />
+        ))}
+      </div>
+      <p className={footCls}>Upload CSV or Excel — KPIs, charts and insights in seconds.</p>
+    </div>
+  );
+};
+
+// ==========================================
 // MAIN EXPORTED COMPONENT
 // ==========================================
 export const ProjectArtwork: React.FC<ProjectArtworkProps> = ({
@@ -702,6 +787,8 @@ export const ProjectArtwork: React.FC<ProjectArtworkProps> = ({
         return <GoKaliFreeTerminalSimulator />;
       case 'pms-erp':
         return <PMSArtworkWidget visual={visual} />;
+      case 'autoanalyst':
+        return <AutoAnalystArtworkWidget visual={visual} />;
       case 'gokalifree-articles':
       default:
         return <GoKaliFreeUtilitiesWidget />;
