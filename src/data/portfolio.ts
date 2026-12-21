@@ -89,7 +89,7 @@ export const PORTFOLIO_DATA = {
     { label: 'CONTACT', href: '#contact' },
   ],
   skillsMarquee: [
-    { name: 'GOKALIFREE.IN', detail: '70+ Tools · 164 Commands' },
+    { name: 'GOKALIFREE.IN', detail: '128+ Tools · 163 Commands' },
     { name: 'REACT.JS & VITE', detail: 'Frontend Web Engineering' },
     { name: 'TYPESCRIPT & JS', detail: 'Modern Client & Server Code' },
     { name: 'KALI LINUX & NMAP', detail: 'Cybersecurity & Recon' },
@@ -103,7 +103,7 @@ export const PORTFOLIO_DATA = {
     lines: [
       'Computer Science graduate (B.C.S., CGPA 7.09 — Grade A) currently pursuing an M.Sc. in Data Science at SPPU.',
       'I specialize in React.js web development, AI-assisted engineering, and cybersecurity.',
-      'I built and maintain GoKaliFree (gokalifree.in) featuring 70+ security tools, 164 Linux commands, and 111 articles.',
+      'I built and maintain GoKaliFree (gokalifree.in) featuring 128+ security tools, 163 Linux commands, and 158+ articles.',
       "Let's create something amazing together!",
     ],
     ctaLabel: 'CONTACT ME',
@@ -120,7 +120,7 @@ export const PORTFOLIO_DATA = {
       number: '02',
       title: 'CYBERSECURITY PLATFORMS & LABS',
       description:
-        'Interactive browser-based security utilities, terminal sandboxes, and educational guides covering 70+ Kali Linux tools, 164 Linux commands, Nmap, Burp Suite, Wireshark, and OWASP Top 10.',
+        'Interactive browser-based security utilities, terminal sandboxes, and educational guides covering 128+ Kali Linux tools, 163 Linux commands, Nmap, Burp Suite, Wireshark, and OWASP Top 10.',
       deliverables: ['Browser Terminal Sandboxes', 'Kali Linux & Nmap Labs', 'OWASP Top 10 Documentation'],
     },
     {
@@ -153,20 +153,20 @@ export const PORTFOLIO_DATA = {
       name: 'GOKALIFREE',
       category: 'Cybersecurity Learning Platform (gokalifree.in)',
       tagline:
-        'Free cybersecurity learning platform featuring 128+ security tools, 164 Linux commands, 470+ indexed pages, and an interactive browser terminal sandbox.',
+        'Free cybersecurity learning platform featuring 128+ security tools, 163 Linux commands, 480+ indexed pages, and an interactive browser terminal sandbox.',
       liveUrl: 'https://gokalifree.in',
       repoUrl: 'https://github.com/nileshthokale',
       role: 'Solo Creator & Full-Stack Developer',
       timeline: '2026 — Present',
       summary:
-        'Developed and currently maintain GoKaliFree (gokalifree.in), a client-side React.js & TypeScript platform deployed on Vercel covering 128+ security tools, 164 Linux commands, and 470+ indexed pages for beginners and professionals learning ethical hacking.',
+        'Developed and currently maintain GoKaliFree (gokalifree.in), a client-side React.js & TypeScript platform deployed on Vercel covering 128+ security tools, 163 Linux commands, and 480+ indexed pages for beginners and professionals learning ethical hacking.',
       challenge:
         'Built interactive, browser-based security utilities and a terminal sandbox to let users practice tools and commands directly in the browser without local setup.',
       architecture:
         'React.js, TypeScript, Vite, Node.js, Express.js, HTML5, CSS3, Tailwind CSS, Git, and Vercel with end-to-end SEO strategy (sitemap structure, keyword clustering, and internal linking).',
       results: [
         '128+ Kali Linux & ethical hacking security tools documented with practical examples',
-        '164 Linux commands and 470+ pages published with full SEO clustering',
+        '163 Linux commands and 480+ pages published with full SEO clustering',
         'Interactive browser-based security utilities and zero-setup terminal sandbox',
       ],
       techStack: ['React.js', 'TypeScript', 'Vite', 'Node.js', 'Express.js', 'Tailwind CSS', 'Vercel'],
@@ -334,7 +334,7 @@ export const PORTFOLIO_DATA = {
       category: 'Cybersecurity',
       badge: 'CS',
       summary:
-        'Hands-on offensive & defensive security experience building GoKaliFree.in with 70+ security tools, 164 Linux commands, and 111 educational articles.',
+        'Hands-on offensive & defensive security experience building GoKaliFree.in with 128+ security tools, 163 Linux commands, and 158+ educational articles.',
       skills: ['Kali Linux', 'Linux Commands', 'Nmap', 'Burp Suite (Basic)', 'Wireshark (Basic)', 'OWASP Top 10'],
     },
     {
