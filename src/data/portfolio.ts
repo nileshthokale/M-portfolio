@@ -7,6 +7,7 @@ export interface ProjectPreviewVisual {
     | 'gokalifree-sandbox'
     | 'gokalifree-articles'
     | 'pms-erp'
+    | 'autoanalyst'
     | 'empty-slot';
   metricBadge: string;
 }
@@ -152,19 +153,19 @@ export const PORTFOLIO_DATA = {
       name: 'GOKALIFREE',
       category: 'Cybersecurity Learning Platform (gokalifree.in)',
       tagline:
-        'Free cybersecurity learning platform featuring 124+ security tools, 164 Linux commands, 470+ indexed pages, and an interactive browser terminal sandbox.',
+        'Free cybersecurity learning platform featuring 128+ security tools, 164 Linux commands, 470+ indexed pages, and an interactive browser terminal sandbox.',
       liveUrl: 'https://gokalifree.in',
       repoUrl: 'https://github.com/nileshthokale',
       role: 'Solo Creator & Full-Stack Developer',
       timeline: '2026 — Present',
       summary:
-        'Developed and currently maintain GoKaliFree (gokalifree.in), a client-side React.js & TypeScript platform deployed on Vercel covering 124+ security tools, 164 Linux commands, and 470+ indexed pages for beginners and professionals learning ethical hacking.',
+        'Developed and currently maintain GoKaliFree (gokalifree.in), a client-side React.js & TypeScript platform deployed on Vercel covering 128+ security tools, 164 Linux commands, and 470+ indexed pages for beginners and professionals learning ethical hacking.',
       challenge:
         'Built interactive, browser-based security utilities and a terminal sandbox to let users practice tools and commands directly in the browser without local setup.',
       architecture:
         'React.js, TypeScript, Vite, Node.js, Express.js, HTML5, CSS3, Tailwind CSS, Git, and Vercel with end-to-end SEO strategy (sitemap structure, keyword clustering, and internal linking).',
       results: [
-        '124+ Kali Linux & ethical hacking security tools documented with practical examples',
+        '128+ Kali Linux & ethical hacking security tools documented with practical examples',
         '164 Linux commands and 470+ pages published with full SEO clustering',
         'Interactive browser-based security utilities and zero-setup terminal sandbox',
       ],
@@ -172,10 +173,10 @@ export const PORTFOLIO_DATA = {
       previews: [
         {
           id: 'gkf-1',
-          title: '124+ Kali Linux Tools & Live Command Atlas',
+          title: '128+ Kali Linux Tools & Live Command Atlas',
           caption: 'Interactive tool filter, syntax guide, and command copy on gokalifree.in',
           theme: 'gokalifree-tools',
-          metricBadge: 'gokalifree.in · 124+ Tools',
+          metricBadge: 'gokalifree.in · 128+ Tools',
         },
         {
           id: 'gkf-2',
@@ -201,8 +202,8 @@ export const PORTFOLIO_DATA = {
       category: 'Desktop ERP for Pharmacies — PMS (Windows)',
       tagline:
         'Complete Windows desktop ERP for retail pharmacies — billing, inventory, accounting and GST compliance in one system, now in daily use at a real pharmacy.',
-      liveUrl: 'https://github.com/nileshthokale/pms',
-      repoUrl: 'https://github.com/nileshthokale/pms',
+      liveUrl: '',
+      repoUrl: '',
       role: 'Solo Developer — Design, Build & Deployment',
       timeline: '2026 — Present',
       summary:
@@ -243,41 +244,49 @@ export const PORTFOLIO_DATA = {
     },
     {
       number: '03',
-      slug: 'project-slot-03',
-      isEmptyTemplate: true,
-      name: 'PROJECT SLOT 03',
-      category: 'Empty Project Template — Ready to Fill',
-      tagline: 'Empty project card template 03.',
-      liveUrl: '#projects',
-      repoUrl: 'https://github.com/nileshthokale',
-      role: 'Add Role',
-      timeline: '2026',
-      summary: 'Empty project template 03. Edit in src/data/portfolio.ts.',
-      challenge: 'Add challenge details in src/data/portfolio.ts.',
-      architecture: 'Add stack details in src/data/portfolio.ts.',
-      results: ['Add result 01', 'Add result 02'],
-      techStack: ['Empty Slot 03'],
+      slug: 'autoanalyst',
+      isEmptyTemplate: false,
+      name: 'AUTOANALYST',
+      category: 'Data Analysis Automation (autooanalyst.vercel.app)',
+      tagline:
+        'Upload a CSV or Excel file and get a manager-ready report in seconds — every number computed from your actual file, no AI guesswork.',
+      liveUrl: 'https://autooanalyst.vercel.app/',
+      repoUrl: '',
+      role: 'Solo Creator & Developer',
+      timeline: '2026 — Present',
+      summary:
+        'Built and launched AutoAnalyst, a free web app that automatically cleans, classifies and analyses uploaded data files, then presents KPIs, charts and plain-language insights in five dashboard styles — with shareable reports and a guest trial, no sign-in needed to try.',
+      challenge:
+        'Small businesses and students lose hours building reports in Excel, while AI tools invent numbers that cannot be trusted. AutoAnalyst does the whole analysis automatically, and every figure is a real number computed from the uploaded file — verified against 100,000-row datasets.',
+      architecture:
+        'Web app deployed on Vercel with all analysis running in the browser, so data never leaves the device. Neon PostgreSQL stores login records only, report history stays on-device in IndexedDB, and share links carry a summary — never raw rows.',
+      results: [
+        'Every number computed from the actual file — verified exact on 100,000-row data',
+        'Five dashboard styles with KPIs, charts and plain-language insights from one upload',
+        'Private by design — in-browser analysis, share links never carry raw rows',
+      ],
+      techStack: ['Web App', 'In-Browser Analysis', 'Vercel', 'Neon PostgreSQL', 'IndexedDB'],
       previews: [
         {
-          id: 'empty-3-1',
-          title: 'Empty Project 03 — Main Preview',
-          caption: 'Add your project screenshot or preview in src/data/portfolio.ts',
-          theme: 'empty-slot',
-          metricBadge: 'TEMPLATE 03',
+          id: 'aa-1',
+          title: 'Instant Dashboard From One Upload',
+          caption: 'KPIs and charts generated automatically from your CSV or Excel file',
+          theme: 'autoanalyst',
+          metricBadge: 'autooanalyst.vercel.app · Live',
         },
         {
-          id: 'empty-3-2',
-          title: 'Empty Preview Slot 02',
-          caption: 'Secondary preview placeholder',
-          theme: 'empty-slot',
-          metricBadge: 'SLOT 02',
+          id: 'aa-2',
+          title: 'Five Report Styles, One Click',
+          caption: 'Executive, analyst and presentation views of the same analysis',
+          theme: 'autoanalyst',
+          metricBadge: 'Reports · 5 Styles',
         },
         {
-          id: 'empty-3-3',
-          title: 'Empty Preview Slot 03',
-          caption: 'Third preview placeholder',
-          theme: 'empty-slot',
-          metricBadge: 'SLOT 03',
+          id: 'aa-3',
+          title: 'Insights in Plain Language',
+          caption: 'What changed, why it matters — plus safe share links',
+          theme: 'autoanalyst',
+          metricBadge: 'Insights · Private by Design',
         },
       ],
     },
