@@ -146,7 +146,7 @@ const GoKaliFreeToolsHub: React.FC = () => {
               GO KALI FREE
             </h3>
             <p className="text-[10px] sm:text-[11px] font-mono text-[#94a3b8] mt-0.5">
-              Ethical Hacking &amp; Kali Linux Atlas · 128+ Tools · 164 Commands
+              Ethical Hacking &amp; Kali Linux Atlas · 128+ Tools · 163 Commands
             </p>
           </div>
         </div>
