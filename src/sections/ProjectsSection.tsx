@@ -319,15 +319,17 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenProject 
                       </MagneticButton>
                     )}
 
-                    <MagneticButton
-                      variant={isFlagship ? 'gradient' : 'outline'}
-                      href={isEmpty ? '#contact' : project.liveUrl}
-                      external={!isEmpty}
-                      ariaLabel={`Open live project ${project.name}`}
-                    >
-                      <span>LIVE PROJECT</span>
-                      {!isEmpty && <ArrowUpRight className="w-4 h-4" />}
-                    </MagneticButton>
+                    {(isEmpty || project.liveUrl) && (
+                      <MagneticButton
+                        variant={isFlagship ? 'gradient' : 'outline'}
+                        href={isEmpty ? '#contact' : project.liveUrl}
+                        external={!isEmpty}
+                        ariaLabel={`Open live project ${project.name}`}
+                      >
+                        <span>LIVE PROJECT</span>
+                        {!isEmpty && <ArrowUpRight className="w-4 h-4" />}
+                      </MagneticButton>
+                    )}
                   </div>
                 </div>
 

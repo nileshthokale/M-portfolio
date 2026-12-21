@@ -52,16 +52,22 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             {project.tagline}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <MagneticButton variant="gradient" href={project.liveUrl} external>
-              <span>VISIT LIVE PROJECT</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </MagneticButton>
-            <MagneticButton variant="outline" href={project.repoUrl} external>
-              <span>SOURCE / DOCS</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </MagneticButton>
-          </div>
+          {(project.liveUrl || project.repoUrl) && (
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              {project.liveUrl && (
+                <MagneticButton variant="gradient" href={project.liveUrl} external>
+                  <span>VISIT LIVE PROJECT</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </MagneticButton>
+              )}
+              {project.repoUrl && (
+                <MagneticButton variant="outline" href={project.repoUrl} external>
+                  <span>SOURCE / DOCS</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </MagneticButton>
+              )}
+            </div>
+          )}
         </header>
 
         {/* Primary Showcase Visual */}
