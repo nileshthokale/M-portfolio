@@ -81,11 +81,14 @@ export default function App() {
 
       <main id="main-content">
         {activeProject ? (
-          <ProjectDetailView
-            project={activeProject}
-            onBack={handleBackHome}
-            onSelectProject={handleOpenProject}
-          />
+          <>
+            <ProjectDetailView
+              project={activeProject}
+              onBack={handleBackHome}
+              onSelectProject={handleOpenProject}
+            />
+            <FooterSection />
+          </>
         ) : (
           <>
             <HeroSection />
