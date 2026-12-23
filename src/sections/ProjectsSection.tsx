@@ -4,53 +4,108 @@ import { PORTFOLIO_DATA, ProjectItem } from '../data/portfolio';
 import { MagneticButton } from '../components/MagneticButton';
 import { ProjectArtwork } from '../components/ProjectArtwork';
 import gokalifreeLiveShot from '../assets/projects/gokalifree-live.jpg';
+import gokalifreeToolsShot from '../assets/projects/gokalifree-tools.jpg';
+import gokalifreeCyberShot from '../assets/projects/gokalifree-cyber.jpg';
 import autoanalystLiveShot from '../assets/projects/autoanalyst-live.jpg';
+import autoanalystGuideShot from '../assets/projects/autoanalyst-guide.jpg';
+import autoanalystCleanShot from '../assets/projects/autoanalyst-clean.jpg';
 
-// Real screenshot of the live website for projects that are public websites.
-// Both sites block iframe embedding, so the box shows the actual homepage
-// and clicking it opens the live site.
-const LIVE_SHOTS: Record<string, string> = {
-  gokalifree: gokalifreeLiveShot,
-  autoanalyst: autoanalystLiveShot,
+// Real screenshots of the live website: 1 big homepage + 2 small pages,
+// same bento layout as PMS. Both sites block iframe embedding, so each box
+// shows the actual page and clicking it opens that page directly.
+interface LivePage {
+  img: string;
+  url: string;
+  label: string;
+}
+
+const LIVE_PAGES: Record<string, LivePage[]> = {
+  gokalifree: [
+    { img: gokalifreeLiveShot, url: 'https://gokalifree.in/', label: 'gokalifree.in' },
+    { img: gokalifreeToolsShot, url: 'https://gokalifree.in/tools', label: 'Hacking Tools' },
+    {
+      img: gokalifreeCyberShot,
+      url: 'https://gokalifree.in/cybersecurity-tools/hash-generator',
+      label: 'Cybersecurity Tools',
+    },
+  ],
+  autoanalyst: [
+    { img: autoanalystLiveShot, url: 'https://autooanalyst.vercel.app/', label: 'autooanalyst.vercel.app' },
+    {
+      img: autoanalystGuideShot,
+      url: 'https://autooanalyst.vercel.app/guides/how-to-analyze-csv-file-online',
+      label: 'CSV Analysis Guide',
+    },
+    {
+      img: autoanalystCleanShot,
+      url: 'https://autooanalyst.vercel.app/guides/how-to-clean-messy-excel-data',
+      label: 'Clean Messy Excel Guide',
+    },
+  ],
 };
 
-const LiveSitePreview: React.FC<{ project: ProjectItem }> = ({ project }) => {
-  const shot = LIVE_SHOTS[project.slug];
-  if (!shot || !project.liveUrl) return null;
-  const host = project.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
+const LivePageBox: React.FC<{ page: LivePage; big?: boolean }> = ({ page, big }) => (
+  <a
+    href={page.url}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={`Open live page ${page.label}`}
+    className="group relative block w-full h-full rounded-[20px] overflow-hidden border border-white/20 bg-[#050814] cursor-pointer"
+  >
+    <span className="flex items-center gap-3 px-4 py-2.5 bg-white/[0.06] border-b border-white/10">
+      <span className="flex gap-1.5 shrink-0" aria-hidden="true">
+        <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
+        <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
+        <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
+      </span>
+      <span className="flex-1 min-w-0 truncate rounded-md bg-black/40 px-3 py-1 text-[11px] sm:text-xs font-mono-num text-[#eef0f5]/75">
+        {page.url.replace(/^https?:\/\//, '')}
+      </span>
+      <span className="inline-flex items-center gap-1 text-[11px] font-mono-num font-bold uppercase tracking-wider text-[#ff9a3c] shrink-0">
+        Live
+        <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      </span>
+    </span>
+    <span className={`block overflow-hidden ${big ? 'aspect-[16/10] lg:aspect-auto lg:h-[calc(100%-41px)]' : 'aspect-[16/10]'}`}>
+      <img
+        src={page.img}
+        alt={`${page.label} live page`}
+        loading="lazy"
+        className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+      />
+    </span>
+  </a>
+);
 
+// Desktop: 1 big left + 2 small stacked right (same as PMS bento)
+const LiveSiteBento: React.FC<{ project: ProjectItem }> = ({ project }) => {
+  const pages = LIVE_PAGES[project.slug];
+  if (!pages) return null;
   return (
-    <a
-      href={project.liveUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`Open live website ${host}`}
-      className="group block w-full rounded-[20px] overflow-hidden border border-white/20 bg-[#050814] cursor-pointer"
-    >
-      {/* Browser chrome bar */}
-      <span className="flex items-center gap-3 px-4 py-2.5 bg-white/[0.06] border-b border-white/10">
-        <span className="flex gap-1.5 shrink-0" aria-hidden="true">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
-        </span>
-        <span className="flex-1 min-w-0 truncate rounded-md bg-black/40 px-3 py-1 text-[11px] sm:text-xs font-mono-num text-[#eef0f5]/75">
-          {host}
-        </span>
-        <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-mono-num font-bold uppercase tracking-wider text-[#ff9a3c] shrink-0">
-          Live
-          <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </span>
-      </span>
-      <span className="block aspect-[16/10] lg:aspect-[16/8] overflow-hidden">
-        <img
-          src={shot}
-          alt={`${project.name} live website homepage`}
-          loading="lazy"
-          className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-        />
-      </span>
-    </a>
+    <div className="hidden lg:grid relative z-10 mt-5 grid-cols-12 gap-5 items-stretch">
+      <div className="col-span-8 flex">
+        <LivePageBox page={pages[0]} big />
+      </div>
+      <div className="col-span-4 flex flex-col justify-between gap-5">
+        <LivePageBox page={pages[1]} />
+        <LivePageBox page={pages[2]} />
+      </div>
+    </div>
+  );
+};
+
+// Mobile: big on top, 2 small side by side below
+const LiveSiteStack: React.FC<{ project: ProjectItem }> = ({ project }) => {
+  const pages = LIVE_PAGES[project.slug];
+  if (!pages) return null;
+  return (
+    <div className="flex flex-col gap-3">
+      <LivePageBox page={pages[0]} big />
+      <div className="grid grid-cols-2 gap-3">
+        <LivePageBox page={pages[1]} />
+        <LivePageBox page={pages[2]} />
+      </div>
+    </div>
   );
 };
 
@@ -385,8 +440,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenProject 
 
                 {/* Mobile Preview Area: live website box, or swipe gallery for PMS */}
                 <div className="block lg:hidden mt-3 relative z-10">
-                  {LIVE_SHOTS[project.slug] ? (
-                    <LiveSitePreview project={project} />
+                  {LIVE_PAGES[project.slug] ? (
+                    <LiveSiteStack project={project} />
                   ) : (
                     <MobileProjectGallery
                       project={project}
@@ -401,10 +456,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenProject 
                 </div>
 
                 {/* Desktop Preview Area: live website box, or 3-preview bento for PMS */}
-                {LIVE_SHOTS[project.slug] ? (
-                  <div className="hidden lg:block relative z-10 mt-5">
-                    <LiveSitePreview project={project} />
-                  </div>
+                {LIVE_PAGES[project.slug] ? (
+                  <LiveSiteBento project={project} />
                 ) : (
                 <div
                   onClick={() => {
