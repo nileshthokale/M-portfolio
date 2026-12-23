@@ -1,7 +1,8 @@
 import React from 'react';
 import { Award } from 'lucide-react';
 
-// 14 certificates on LinkedIn (Dec 2026) — auto-moving marquee, two rows.
+// 14 certificates on LinkedIn (Dec 2026) — auto-moving marquee of
+// mini certificate cards, two rows moving opposite ways.
 const CERTIFICATES: Array<{ name: string; issuer: string }> = [
   { name: 'Data Analytics Virtual Experience', issuer: 'Deloitte · Forage' },
   { name: 'Cybersecurity Virtual Experience', issuer: 'Mastercard · Forage' },
@@ -20,18 +21,50 @@ const CERTIFICATES: Array<{ name: string; issuer: string }> = [
 ];
 
 const CertCard: React.FC<{ name: string; issuer: string }> = ({ name, issuer }) => (
-  <div className="flex items-center gap-3.5 shrink-0 rounded-2xl border border-white/15 bg-white/[0.04] px-5 py-4 mx-2.5">
-    <span className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-[#7b5cff]/30 via-[#ff4fa3]/25 to-[#ff9a3c]/30 border border-white/15 shrink-0">
-      <Award className="w-5 h-5 text-[#ff9a3c]" />
-    </span>
-    <span className="min-w-0">
-      <span className="block font-display text-sm sm:text-base tracking-wide whitespace-nowrap text-[#eef0f5]">
+  <div className="relative shrink-0 w-[320px] sm:w-[360px] h-[205px] sm:h-[220px] mx-2.5 rounded-md bg-gradient-to-br from-[#fdfaf2] via-[#f7f0dd] to-[#efe3c8] text-[#1c1a14] shadow-[0_18px_40px_rgba(0,0,0,0.55)] overflow-hidden">
+    {/* Double gold frame like a printed certificate */}
+    <div className="absolute inset-2 border border-[#b8912f]/70 rounded-[4px] pointer-events-none" />
+    <div className="absolute inset-[13px] border border-[#b8912f]/35 rounded-[3px] pointer-events-none" />
+    {/* Corner flourishes */}
+    <span className="absolute top-2 left-2 w-5 h-5 border-t-2 border-l-2 border-[#b8912f] pointer-events-none" />
+    <span className="absolute top-2 right-2 w-5 h-5 border-t-2 border-r-2 border-[#b8912f] pointer-events-none" />
+    <span className="absolute bottom-2 left-2 w-5 h-5 border-b-2 border-l-2 border-[#b8912f] pointer-events-none" />
+    <span className="absolute bottom-2 right-2 w-5 h-5 border-b-2 border-r-2 border-[#b8912f] pointer-events-none" />
+
+    <div className="relative h-full flex flex-col items-center text-center px-7 py-5">
+      <p className="text-[10px] font-mono-num uppercase tracking-[0.28em] text-[#8a6d1f]">
+        {issuer}
+      </p>
+      <p className="mt-1.5 font-display uppercase tracking-[0.18em] text-[13px] text-[#1c1a14]">
+        Certificate of Completion
+      </p>
+      <span className="mt-2 h-px w-24 bg-gradient-to-r from-transparent via-[#b8912f] to-transparent" />
+
+      <p className="mt-3 font-display text-[17px] sm:text-lg leading-snug text-[#14120c] line-clamp-2">
         {name}
-      </span>
-      <span className="block text-[11px] sm:text-xs font-mono-num uppercase tracking-wider whitespace-nowrap text-[#eef0f5]/55 mt-0.5">
-        {issuer} · Dec 2026
-      </span>
-    </span>
+      </p>
+      <p className="mt-1.5 text-[11px] italic text-[#5c5540]">Awarded to</p>
+      <p className="font-display text-sm tracking-wide text-[#1c1a14]">Nilesh Thokale</p>
+
+      <div className="mt-auto w-full flex items-end justify-between">
+        <span className="text-[10px] font-mono-num uppercase tracking-widest text-[#8a6d1f]">
+          Dec 2026
+        </span>
+        {/* Gold seal with ribbons */}
+        <span className="relative flex flex-col items-center">
+          <span className="relative z-10 flex items-center justify-center w-11 h-11 rounded-full bg-gradient-to-br from-[#f6d67c] via-[#d4af37] to-[#9a7b24] border-2 border-[#fff3c4] shadow-[0_4px_10px_rgba(154,123,36,0.5)]">
+            <Award className="w-5 h-5 text-[#5c4708]" />
+          </span>
+          <span className="absolute top-8 flex gap-1" aria-hidden="true">
+            <span className="block w-2.5 h-5 bg-[#b03a3a] [clip-path:polygon(0_0,100%_0,100%_100%,50%_78%,0_100%)] -rotate-6" />
+            <span className="block w-2.5 h-5 bg-[#8f2d2d] [clip-path:polygon(0_0,100%_0,100%_100%,50%_78%,0_100%)] rotate-6" />
+          </span>
+        </span>
+        <span className="text-[10px] font-mono-num uppercase tracking-widest text-[#8a6d1f]">
+          Verified
+        </span>
+      </div>
+    </div>
   </div>
 );
 
@@ -39,7 +72,7 @@ const MarqueeRow: React.FC<{
   items: Array<{ name: string; issuer: string }>;
   reverse?: boolean;
 }> = ({ items, reverse }) => (
-  <div className="relative w-full overflow-hidden">
+  <div className="relative w-full overflow-hidden py-2">
     <div className={reverse ? 'animate-marquee-certs-reverse' : 'animate-marquee-certs'}>
       {[...items, ...items].map((cert, i) => (
         <CertCard key={`${cert.name}-${i}`} name={cert.name} issuer={cert.issuer} />
@@ -66,7 +99,7 @@ export const CertificatesMarquee: React.FC = () => {
         </h2>
       </div>
 
-      <div className="flex flex-col gap-5 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+      <div className="flex flex-col gap-4 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
         <MarqueeRow items={rowOne} />
         <MarqueeRow items={rowTwo} reverse />
       </div>
