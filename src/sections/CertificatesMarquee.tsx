@@ -16,24 +16,25 @@ import linkedinEveryday from '../assets/certificates/linkedin-everyday-ai.jpg';
 
 // His real 14 certificates (images from LinkedIn, Dec 2026) — auto-moving
 // marquee, two rows moving opposite ways, pause on hover.
-const CERTIFICATES: Array<{ name: string; issuer: string; img: string }> = [
-  { name: 'Data Analytics Virtual Experience', issuer: 'Deloitte · Forage', img: deloitte },
-  { name: 'Cybersecurity Virtual Experience', issuer: 'Mastercard · Forage', img: mastercard },
-  { name: 'Data Visualisation Virtual Experience', issuer: 'Tata · Forage', img: tata },
-  { name: 'Data Science Job Simulation', issuer: 'British Airways · Forage', img: britishAirways },
-  { name: 'Software Engineering Job Simulation', issuer: 'Commonwealth Bank · Forage', img: commonwealth },
-  { name: 'Introduction to Generative AI', issuer: 'Google Cloud', img: googleGenAi },
-  { name: 'Introduction to Large Language Models', issuer: 'Google Cloud', img: googleLlm },
-  { name: 'Responsible AI: Applying AI Principles', issuer: 'Google Cloud', img: googleResponsible },
-  { name: 'Prompt Design in Vertex AI', issuer: 'Google', img: promptDesign },
-  { name: 'AI Fundamentals', issuer: 'IBM SkillsBuild', img: ibmAi },
-  { name: 'Data Fundamentals', issuer: 'IBM SkillsBuild', img: ibmData },
-  { name: 'Generative AI: From Prompts to Partnership', issuer: 'LinkedIn Learning', img: linkedinPartnership },
-  { name: 'The GenAI Prompt Playbook', issuer: 'LinkedIn Learning', img: linkedinPlaybook },
-  { name: 'Everyday AI Concepts', issuer: 'LinkedIn Learning', img: linkedinEveryday },
+const CERTIFICATES: Array<{ name: string; issuer: string; img: string; url: string }> = [
+  { name: 'Data Analytics Virtual Experience', issuer: 'Deloitte · Forage', img: deloitte, url: 'https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_6b2a17a260c081e781fd5fc6_1797942247809_completion_certificate.pdf' },
+  { name: 'Cybersecurity Virtual Experience', issuer: 'Mastercard · Forage', img: mastercard, url: 'https://www.theforage.com/completion-certificates/mfxGwGDp6WkQmtmTf/vcKAB5yYAgvemepGQ_mfxGwGDp6WkQmtmTf_6b2a17a260c081e781fd5fc6_1797941420621_completion_certificate.pdf' },
+  { name: 'Data Visualisation Virtual Experience', issuer: 'Tata · Forage', img: tata, url: 'https://www.theforage.com/completion-certificates/ifobHAoMjQs9s6bKS/MyXvBcppsW2FkNYCX_ifobHAoMjQs9s6bKS_6b2a17a260c081e781fd5fc6_1797945131840_completion_certificate.pdf' },
+  { name: 'Data Science Job Simulation', issuer: 'British Airways · Forage', img: britishAirways, url: 'https://www.theforage.com/completion-certificates/tMjbs76F526fF5v3G/NjynCWzGSaWXQCxSX_tMjbs76F526fF5v3G_6b2a17a260c081e781fd5fc6_1798005306562_completion_certificate.pdf' },
+  { name: 'Software Engineering Job Simulation', issuer: 'Commonwealth Bank · Forage', img: commonwealth, url: 'https://www.theforage.com/completion-certificates/2sNmYuurxgpFYawco/xv8eSGu7nksKNiCQj_2sNmYuurxgpFYawco_6b2a17a260c081e781fd5fc6_1798005844630_completion_certificate.pdf' },
+  { name: 'Introduction to Generative AI', issuer: 'Google Cloud', img: googleGenAi, url: 'https://www.skills.google/public_profiles/aa6771a4-2a00-4d78-91a2-19717f919f1a/badges/30507912' },
+  { name: 'Introduction to Large Language Models', issuer: 'Google Cloud', img: googleLlm, url: 'https://www.skills.google/public_profiles/aa6771a4-2a00-4d78-91a2-19717f919f1a/badges/30508047' },
+  { name: 'Responsible AI: Applying AI Principles', issuer: 'Google Cloud', img: googleResponsible, url: 'https://www.skills.google/public_profiles/aa6771a4-2a00-4d78-91a2-19717f919f1a/badges/30513944' },
+  { name: 'Prompt Design in Vertex AI', issuer: 'Google', img: promptDesign, url: 'https://www.credly.com/badges/80d12058-374b-448f-a2e4-32ae4f5cd3ec/linked_in_profile' },
+  { name: 'AI Fundamentals', issuer: 'IBM SkillsBuild', img: ibmAi, url: 'https://skills.yourlearning.ibm.com/credential/CREDLY-e440a1be-c35b-4604-b698-1b6d089acb11' },
+  { name: 'Data Fundamentals', issuer: 'IBM SkillsBuild', img: ibmData, url: 'https://skills.yourlearning.ibm.com/credential/CREDLY-5ce6af3f-f3a2-4eb9-9d44-690812d45210' },
+  { name: 'Generative AI: From Prompts to Partnership', issuer: 'LinkedIn Learning', img: linkedinPartnership, url: 'https://www.linkedin.com/learning/certificates/c82f25dd77226e5031e5be3ad97e58d619caa84564f1695deb3c15036a4151d9/' },
+  { name: 'The GenAI Prompt Playbook', issuer: 'LinkedIn Learning', img: linkedinPlaybook, url: 'https://www.linkedin.com/learning/certificates/7b4a6b186c599ac8c29f75b4cddd0b7e1cdf065b8392a9e0bcc27130a48d83d2/' },
+  { name: 'Everyday AI Concepts', issuer: 'LinkedIn Learning', img: linkedinEveryday, url: 'https://www.linkedin.com/learning/certificates/763e4d0eb56b1a9aeee2d9a9ff54d0948b7121f96b1340ba064f723424467059/' },
 ];
 
-const CertCard: React.FC<{ name: string; issuer: string; img: string }> = ({ name, issuer, img }) => (
+const CertCard: React.FC<{ name: string; issuer: string; img: string; url: string }> = ({ name, issuer, img, url }) => (
+  <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Verify ${name} certificate`} className="block shrink-0">
   <figure className="shrink-0 w-[300px] sm:w-[340px] mx-2.5 rounded-lg bg-white overflow-hidden shadow-[0_18px_40px_rgba(0,0,0,0.55)]">
     <img
       src={img}
@@ -48,6 +49,7 @@ const CertCard: React.FC<{ name: string; issuer: string; img: string }> = ({ nam
       </span>
     </figcaption>
   </figure>
+  </a>
 );
 
 const MarqueeRow: React.FC<{
