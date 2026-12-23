@@ -3,6 +3,56 @@ import { ArrowUpRight, BookOpen, Globe } from 'lucide-react';
 import { PORTFOLIO_DATA, ProjectItem } from '../data/portfolio';
 import { MagneticButton } from '../components/MagneticButton';
 import { ProjectArtwork } from '../components/ProjectArtwork';
+import gokalifreeLiveShot from '../assets/projects/gokalifree-live.jpg';
+import autoanalystLiveShot from '../assets/projects/autoanalyst-live.jpg';
+
+// Real screenshot of the live website for projects that are public websites.
+// Both sites block iframe embedding, so the box shows the actual homepage
+// and clicking it opens the live site.
+const LIVE_SHOTS: Record<string, string> = {
+  gokalifree: gokalifreeLiveShot,
+  autoanalyst: autoanalystLiveShot,
+};
+
+const LiveSitePreview: React.FC<{ project: ProjectItem }> = ({ project }) => {
+  const shot = LIVE_SHOTS[project.slug];
+  if (!shot || !project.liveUrl) return null;
+  const host = project.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
+
+  return (
+    <a
+      href={project.liveUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Open live website ${host}`}
+      className="group block w-full rounded-[20px] overflow-hidden border border-white/20 bg-[#050814] cursor-pointer"
+    >
+      {/* Browser chrome bar */}
+      <span className="flex items-center gap-3 px-4 py-2.5 bg-white/[0.06] border-b border-white/10">
+        <span className="flex gap-1.5 shrink-0" aria-hidden="true">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
+        </span>
+        <span className="flex-1 min-w-0 truncate rounded-md bg-black/40 px-3 py-1 text-[11px] sm:text-xs font-mono-num text-[#eef0f5]/75">
+          {host}
+        </span>
+        <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-mono-num font-bold uppercase tracking-wider text-[#ff9a3c] shrink-0">
+          Live
+          <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </span>
+      </span>
+      <span className="block aspect-[16/10] lg:aspect-[16/8] overflow-hidden">
+        <img
+          src={shot}
+          alt={`${project.name} live website homepage`}
+          loading="lazy"
+          className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+        />
+      </span>
+    </a>
+  );
+};
 
 // Configurable mobile project card behavior:
 // 'auto': stacks if card fits on screen, normal flow otherwise
@@ -333,20 +383,29 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenProject 
                   </div>
                 </div>
 
-                {/* Mobile Preview Area: Compact 16:10 Horizontal Swipe Gallery with Dots */}
+                {/* Mobile Preview Area: live website box, or swipe gallery for PMS */}
                 <div className="block lg:hidden mt-3 relative z-10">
-                  <MobileProjectGallery
-                    project={project}
-                    isFlagship={isFlagship}
-                    isEmpty={isEmpty}
-                    index={index}
-                    onOpen={() => {
-                      if (!isEmpty) onOpenProject(project.slug);
-                    }}
-                  />
+                  {LIVE_SHOTS[project.slug] ? (
+                    <LiveSitePreview project={project} />
+                  ) : (
+                    <MobileProjectGallery
+                      project={project}
+                      isFlagship={isFlagship}
+                      isEmpty={isEmpty}
+                      index={index}
+                      onOpen={() => {
+                        if (!isEmpty) onOpenProject(project.slug);
+                      }}
+                    />
+                  )}
                 </div>
 
-                {/* Desktop Preview Area: 3-Preview Bento Grid (1 Large Left + 2 Stacked Right) */}
+                {/* Desktop Preview Area: live website box, or 3-preview bento for PMS */}
+                {LIVE_SHOTS[project.slug] ? (
+                  <div className="hidden lg:block relative z-10 mt-5">
+                    <LiveSitePreview project={project} />
+                  </div>
+                ) : (
                 <div
                   onClick={() => {
                     if (!isEmpty) onOpenProject(project.slug);
@@ -376,6 +435,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenProject 
                     />
                   </div>
                 </div>
+                )}
               </article>
             );
           })}
