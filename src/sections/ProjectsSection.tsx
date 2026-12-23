@@ -8,7 +8,7 @@ import gokalifreeToolsShot from '../assets/projects/gokalifree-tools.jpg';
 import gokalifreeCyberShot from '../assets/projects/gokalifree-cyber.jpg';
 import autoanalystLiveShot from '../assets/projects/autoanalyst-live.jpg';
 import autoanalystGuideShot from '../assets/projects/autoanalyst-guide.jpg';
-import autoanalystCleanShot from '../assets/projects/autoanalyst-clean.jpg';
+import autoanalystEdaShot from '../assets/projects/autoanalyst-eda.jpg';
 
 // Real screenshots of the live website: 1 big homepage + 2 small pages,
 // same bento layout as PMS. Both sites block iframe embedding, so each box
@@ -19,7 +19,7 @@ interface LivePage {
   label: string;
 }
 
-const LIVE_PAGES: Record<string, LivePage[]> = {
+export const LIVE_PAGES: Record<string, LivePage[]> = {
   gokalifree: [
     { img: gokalifreeLiveShot, url: 'https://gokalifree.in/', label: 'gokalifree.in' },
     { img: gokalifreeToolsShot, url: 'https://gokalifree.in/tools', label: 'Hacking Tools' },
@@ -37,20 +37,20 @@ const LIVE_PAGES: Record<string, LivePage[]> = {
       label: 'CSV Analysis Guide',
     },
     {
-      img: autoanalystCleanShot,
-      url: 'https://autooanalyst.vercel.app/guides/how-to-clean-messy-excel-data',
-      label: 'Clean Messy Excel Guide',
+      img: autoanalystEdaShot,
+      url: 'https://autooanalyst.vercel.app/guides/what-is-exploratory-data-analysis',
+      label: 'EDA Guide',
     },
   ],
 };
 
-const LivePageBox: React.FC<{ page: LivePage; big?: boolean }> = ({ page, big }) => (
+export const LivePageBox: React.FC<{ page: LivePage; big?: boolean }> = ({ page, big }) => (
   <a
     href={page.url}
     target="_blank"
     rel="noopener noreferrer"
     aria-label={`Open live page ${page.label}`}
-    className="group relative block w-full h-full rounded-[20px] overflow-hidden border border-white/20 bg-[#050814] cursor-pointer"
+    className="group relative block w-full rounded-[20px] overflow-hidden border border-white/20 bg-[#050814] cursor-pointer"
   >
     <span className="flex items-center gap-3 px-4 py-2.5 bg-white/[0.06] border-b border-white/10">
       <span className="flex gap-1.5 shrink-0" aria-hidden="true">
@@ -66,7 +66,7 @@ const LivePageBox: React.FC<{ page: LivePage; big?: boolean }> = ({ page, big })
         <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </span>
     </span>
-    <span className={`block overflow-hidden ${big ? 'aspect-[16/10] lg:aspect-auto lg:h-[calc(100%-41px)]' : 'aspect-[16/10]'}`}>
+    <span className="block overflow-hidden aspect-[3/2]">
       <img
         src={page.img}
         alt={`${page.label} live page`}

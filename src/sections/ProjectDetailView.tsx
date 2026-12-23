@@ -4,6 +4,7 @@ import { PORTFOLIO_DATA, ProjectItem } from '../data/portfolio';
 import { getNextProjectSlug } from '../lib/portfolioLogic';
 import { MagneticButton } from '../components/MagneticButton';
 import { ProjectArtwork } from '../components/ProjectArtwork';
+import { LIVE_PAGES, LivePageBox } from './ProjectsSection';
 
 interface ProjectDetailViewProps {
   project: ProjectItem;
@@ -70,9 +71,13 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
           )}
         </header>
 
-        {/* Primary Showcase Visual */}
+        {/* Primary Showcase Visual: real live page for GK/AA, artwork for PMS */}
         <div className="mt-12">
-          <ProjectArtwork visual={project.previews[0]} large />
+          {LIVE_PAGES[project.slug] ? (
+            <LivePageBox page={LIVE_PAGES[project.slug][0]} big />
+          ) : (
+            <ProjectArtwork visual={project.previews[0]} large />
+          )}
         </div>
 
         {/* Role, Timeline, and Tech Stack Metadata Strip */}
@@ -156,8 +161,17 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             Module &amp; Telemetry Gallery
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <ProjectArtwork visual={project.previews[1]} large />
-            <ProjectArtwork visual={project.previews[2]} large />
+            {LIVE_PAGES[project.slug] ? (
+              <>
+                <LivePageBox page={LIVE_PAGES[project.slug][1]} />
+                <LivePageBox page={LIVE_PAGES[project.slug][2]} />
+              </>
+            ) : (
+              <>
+                <ProjectArtwork visual={project.previews[1]} large />
+                <ProjectArtwork visual={project.previews[2]} large />
+              </>
+            )}
           </div>
         </section>
 
