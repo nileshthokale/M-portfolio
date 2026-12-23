@@ -10,6 +10,7 @@ import { AboutSection } from './sections/AboutSection';
 import { ServicesSection } from './sections/ServicesSection';
 import { ProjectsSection } from './sections/ProjectsSection';
 import { EducationSkillsSection } from './sections/EducationSkillsSection';
+import { CertificatesMarquee } from './sections/CertificatesMarquee';
 import { ContactSection } from './sections/ContactSection';
 import { FooterSection } from './sections/FooterSection';
 import { ProjectDetailView } from './sections/ProjectDetailView';
@@ -97,6 +98,7 @@ export default function App() {
             <ServicesSection />
             <ProjectsSection onOpenProject={handleOpenProject} />
             <EducationSkillsSection />
+            <CertificatesMarquee />
             <ContactSection />
             <FooterSection />
           </>

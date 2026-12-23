@@ -279,6 +279,31 @@ textarea,
   animation-play-state: paused;
 }
 
+/* Certificates marquee: slower, two rows moving opposite ways */
+.animate-marquee-certs,
+.animate-marquee-certs-reverse {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 48s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-certs-reverse {
+  animation-direction: reverse;
+}
+
+.animate-marquee-certs:hover,
+.animate-marquee-certs-reverse:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-certs,
+  .animate-marquee-certs-reverse {
+    animation: none;
+  }
+}
+
 @keyframes floatSlow {
   0%, 100% {
     transform: translate3d(0, 0px, 0) rotate(0deg);
