@@ -5,14 +5,7 @@ export const MobileStorytelling: React.FC = () => {
   // --------------------------------------------------------------------------
   // 1. INTRO PRELOADER (2.1)
   // --------------------------------------------------------------------------
-  const [introVisible, setIntroVisible] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return false;
-    return true;
-  });
-  const [introSlidingOut, setIntroSlidingOut] = useState(false);
-  const [introCounter, setIntroCounter] = useState(0);
+  // Preloader removed 2026-12-23 at owner's word: site opens directly.
 
   // --------------------------------------------------------------------------
   // 2. HERO 3D TILT BLOB STATE (2.2)
@@ -32,40 +25,15 @@ export const MobileStorytelling: React.FC = () => {
   // --------------------------------------------------------------------------
   const [openServiceIndex, setOpenServiceIndex] = useState<number | null>(null);
 
-  // Skip / complete preloader immediately
-  const skipIntro = () => {
-    if (!introVisible || introSlidingOut) return;
-    setIntroSlidingOut(true);
-    setTimeout(() => {
-      setIntroVisible(false);
+  // No preloader: reveal hero immediately on open
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => {
       triggerHeroReveal();
       window.dispatchEvent(new CustomEvent('portfolio-preloader-done'));
-    }, 450);
-  };
-
-  // Animate preloader counter 0 -> 100 in ~1.4s
-  useEffect(() => {
-    if (!introVisible) return;
-
-    let start = performance.now();
-    const duration = 1350;
-    let animId: number;
-
-    const tick = (now: number) => {
-      const elapsed = now - start;
-      const p = Math.min(1, elapsed / duration);
-      setIntroCounter(Math.floor(p * 100));
-
-      if (p < 1) {
-        animId = requestAnimationFrame(tick);
-      } else {
-        skipIntro();
-      }
-    };
-
-    animId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(animId);
-  }, [introVisible]);
+    });
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // --------------------------------------------------------------------------
   // HERO REVEAL SEQUENCE (2.1 & Bug 2 Fix)
@@ -688,36 +656,6 @@ export const MobileStorytelling: React.FC = () => {
         }}
         aria-hidden="true"
       />
-
-      {/* 2.1 Short Intro Preloader (skippable by tap) */}
-      {introVisible && (
-        <div
-          className={`fixed inset-0 z-[99999] bg-black flex flex-col items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] select-none ${
-            introSlidingOut ? '-translate-y-full' : 'translate-y-0'
-          }`}
-          onClick={skipIntro}
-          onTouchStart={skipIntro}
-          role="dialog"
-          aria-label="Loading portfolio"
-        >
-          <div className="flex flex-col items-center text-center px-6">
-            <span className="font-display uppercase text-5xl sm:text-6xl tracking-tight hero-title-gradient">
-              NILESH
-            </span>
-            <div className="w-52 h-[2px] bg-white/10 rounded-full mt-6 overflow-hidden">
-              <div
-                className="h-full bg-gradient-to-r from-[#7b5cff] via-[#ff4fa3] to-[#ff9a3c] transition-all duration-75"
-                style={{ width: `${introCounter}%` }}
-              />
-            </div>
-            <div className="mt-3 font-mono-num text-xs tracking-widest text-[#eef0f5]/60 flex items-center gap-3">
-              <span>{introCounter.toString().padStart(3, '0')}%</span>
-              <span>·</span>
-              <span className="text-[10px] uppercase text-[#eef0f5]/40">TAP TO SKIP</span>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* 2.2 Hero 3D Tilt Blob (rendered in Hero on mobile) */}
       <div
